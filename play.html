@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  
+  <title>Play Games & Earn - SewaLink</title>
+  <meta name="description" content="Play games and earn coins">
+  
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="theme-color" content="#22c55e">
+  
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Inter', sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #22c55e, #16a34a);
+      min-height: 100vh;
+    }
+
+    .app-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem;
+      background: white;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+
+    .logo {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: #1a1a2e;
+      text-decoration: none;
+    }
+    .logo span {
+      color: #22c55e;
+    }
+
+    .back-btn {
+      background: none;
+      border: none;
+      font-size: 1.5rem;
+      cursor: pointer;
+      color: #1a1a2e;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 2rem auto;
+      padding: 0 1rem;
+    }
+
+    .balance-card {
+      background: white;
+      border-radius: 20px;
+      padding: 1.5rem;
+      margin-bottom: 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    }
+
+    .balance-label {
+      color: #64748b;
+    }
+
+    .balance-amount {
+      font-size: 2rem;
+      font-weight: 700;
+      color: #22c55e;
+    }
+
+    .games-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .game-card {
+      background: white;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+      transition: all 0.3s;
+      cursor: pointer;
+    }
+
+    .game-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+    }
+
+    .game-image {
+      height: 160px;
+      background-size: cover;
+      background-position: center;
+      position: relative;
+    }
+
+    .game-category {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: #22c55e;
+      color: white;
+      padding: 0.3rem 1rem;
+      border-radius: 30px;
+      font-size: 0.8rem;
+    }
+
+    .game-info {
+      padding: 1.5rem;
+    }
+
+    .game-title {
+      font-size: 1.2rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .game-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: #64748b;
+      font-size: 0.9rem;
+      margin-bottom: 1rem;
+    }
+
+    .game-reward {
+      color: #22c55e;
+      font-weight: 700;
+      font-size: 1.2rem;
+    }
+
+    .play-btn {
+      width: 100%;
+      padding: 0.8rem;
+      background: #22c55e;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .play-btn:hover {
+      background: #16a34a;
+    }
+
+    .filters {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 2rem;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      padding: 0.5rem 1.5rem;
+      border: none;
+      border-radius: 30px;
+      background: rgba(255,255,255,0.2);
+      color: white;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .filter-btn.active,
+    .filter-btn:hover {
+      background: white;
+      color: #22c55e;
+    }
+
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0,0,0,0.8);
+      z-index: 2000;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal.active {
+      display: flex;
+    }
+
+    .modal-content {
+      background: white;
+      border-radius: 20px;
+      padding: 2rem;
+      max-width: 400px;
+      width: 90%;
+      text-align: center;
+    }
+
+    .modal-icon {
+      font-size: 4rem;
+      color: #22c55e;
+      margin-bottom: 1rem;
+    }
+
+    .modal-buttons {
+      display: flex;
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+
+    .modal-btn {
+      flex: 1;
+      padding: 1rem;
+      border: none;
+      border-radius: 10px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .modal-btn.play {
+      background: #22c55e;
+      color: white;
+    }
+
+    .modal-btn.cancel {
+      background: #f1f5f9;
+      color: #64748b;
+    }
+
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: white;
+      display: flex;
+      justify-content: space-around;
+      padding: 1rem;
+      border-top: 1px solid #f1f5f9;
+    }
+
+    .nav-item {
+      text-decoration: none;
+      color: #64748b;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      font-size: 0.8rem;
+    }
+
+    .nav-item.active {
+      color: #22c55e;
+    }
+
+    .nav-item i {
+      font-size: 1.2rem;
+      margin-bottom: 0.2rem;
+    }
+  </style>
+</head>
+<body>
+  <header class="app-header">
+    <button class="back-btn" onclick="history.back()"><i class="fas fa-arrow-left"></i></button>
+    <a href="index.html" class="logo">SEWA<span>Link</span></a>
+    <div style="width: 24px;"></div>
+  </header>
+
+  <div class="container">
+    <div class="balance-card">
+      <span class="balance-label">Your Balance</span>
+      <span class="balance-amount" id="userBalance">0</span>
+    </div>
+
+    <div class="filters">
+      <button class="filter-btn active" onclick="filterGames('all')">All Games</button>
+      <button class="filter-btn" onclick="filterGames('arcade')">Arcade</button>
+      <button class="filter-btn" onclick="filterGames('puzzle')">Puzzle</button>
+      <button class="filter-btn" onclick="filterGames('racing')">Racing</button>
+      <button class="filter-btn" onclick="filterGames('casual')">Casual</button>
+    </div>
+
+    <div id="gamesContainer" class="games-grid">
+      <!-- Games will be loaded here -->
+    </div>
+  </div>
+
+  <div class="modal" id="gameModal">
+    <div class="modal-content">
+      <div class="modal-icon">
+        <i class="fas fa-gamepad"></i>
+      </div>
+      <h2 id="gameModalTitle">Play Game</h2>
+      <p id="gameModalDescription">Play to earn coins!</p>
+      <div class="modal-buttons">
+        <button class="modal-btn cancel" onclick="closeGameModal()">Cancel</button>
+        <button class="modal-btn play" onclick="startGame()">Play Now</button>
+      </div>
+    </div>
+  </div>
+
+  <nav class="bottom-nav">
+    <a href="index.html" class="nav-item"><i class="fas fa-home"></i><span>Home</span></a>
+    <a href="earn.html" class="nav-item active"><i class="fas fa-coins"></i><span>Earn</span></a>
+    <a href="profile.html" class="nav-item"><i class="fas fa-user"></i><span>Profile</span></a>
+  </nav>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+    import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+    import { getFirestore, doc, getDoc, updateDoc, increment } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyCVYHKeB4TXobILCAygM8JIVisKqUGiJ1s",
+      authDomain: "sewalink-ead02.firebaseapp.com",
+      projectId: "sewalink-ead02",
+      storageBucket: "sewalink-ead02.firebasestorage.app",
+      messagingSenderId: "682952754486",
+      appId: "1:682952754486:web:c0bba16496d78234aa1f97"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    let currentUser = null;
+    let selectedGame = null;
+
+    const userBalance = document.getElementById('userBalance');
+    const gamesContainer = document.getElementById('gamesContainer');
+    const gameModal = document.getElementById('gameModal');
+    const gameModalTitle = document.getElementById('gameModalTitle');
+    const gameModalDescription = document.getElementById('gameModalDescription');
+
+    const games = [
+      {
+        id: 1,
+        title: 'Coin Master',
+        description: 'Collect coins and build your empire!',
+        image: 'https://images.unsplash.com/photo-1614294149010-950b698f72c0?w=400',
+        category: 'arcade',
+        reward: 5,
+        players: 1234,
+        difficulty: 'Easy'
+      },
+      {
+        id: 2,
+        title: 'Treasure Hunt',
+        description: 'Find hidden treasures and win big!',
+        image: 'https://images.unsplash.com/photo-1611996575749-79a3a250f948?w=400',
+        category: 'puzzle',
+        reward: 10,
+        players: 2345,
+        difficulty: 'Medium'
+      },
+      {
+        id: 3,
+        title: 'Spin & Win',
+        description: 'Spin the wheel and win coins!',
+        image: 'https://images.unsplash.com/photo-1605703552256-78c95e63a38d?w=400',
+        category: 'casual',
+        reward: 3,
+        players: 3456,
+        difficulty: 'Easy'
+      },
+      {
+        id: 4,
+        title: 'Memory Match',
+        description: 'Test your memory and earn rewards!',
+        image: 'https://images.unsplash.com/photo-1632501641765-e0fbc34d0ac1?w=400',
+        category: 'puzzle',
+        reward: 8,
+        players: 4567,
+        difficulty: 'Medium'
+      },
+      {
+        id: 5,
+        title: 'Speed Racer',
+        description: 'Race to the finish line!',
+        image: 'https://images.unsplash.com/photo-1547949003-9792a18a2601?w=400',
+        category: 'racing',
+        reward: 15,
+        players: 5678,
+        difficulty: 'Hard'
+      },
+      {
+        id: 6,
+        title: 'Word Puzzle',
+        description: 'Solve word puzzles and earn!',
+        image: 'https://images.unsplash.com/photo-1553481187-be93c21490a9?w=400',
+        category: 'puzzle',
+        reward: 6,
+        players: 6789,
+        difficulty: 'Medium'
+      },
+      {
+        id: 7,
+        title: 'Space Invaders',
+        description: 'Defend Earth from aliens!',
+        image: 'https://images.unsplash.com/photo-1612287230202-1ff1d85d1bdf?w=400',
+        category: 'arcade',
+        reward: 12,
+        players: 7890,
+        difficulty: 'Hard'
+      },
+      {
+        id: 8,
+        title: 'Fruit Ninja',
+        description: 'Slice fruits and earn points!',
+        image: 'https://images.unsplash.com/photo-1629654291663-76d6e5c0a51d?w=400',
+        category: 'casual',
+        reward: 7,
+        players: 8901,
+        difficulty: 'Easy'
+      }
+    ];
+
+    onAuthStateChanged(auth, async (user) => {
+      if (user) {
+        currentUser = user;
+        await loadUserBalance();
+        renderGames(games);
+      } else {
+        window.location.href = 'sign-in.html?redirect=play.html';
+      }
+    });
+
+    async function loadUserBalance() {
+      const userRef = doc(db, 'users', currentUser.uid);
+      const userSnap = await getDoc(userRef);
+      if (userSnap.exists()) {
+        userBalance.textContent = userSnap.data().coins || 0;
+      }
+    }
+
+    function renderGames(gamesToRender) {
+      gamesContainer.innerHTML = gamesToRender.map(game => `
+        <div class="game-card" onclick="openGameModal(${game.id})">
+          <div class="game-image" style="background-image: url('${game.image}')">
+            <span class="game-category">${game.category}</span>
+          </div>
+          <div class="game-info">
+            <h3 class="game-title">${game.title}</h3>
+            <div class="game-meta">
+              <span><i class="fas fa-users"></i> ${game.players}</span>
+              <span><i class="fas fa-signal"></i> ${game.difficulty}</span>
+            </div>
+            <div class="game-reward">+${game.reward} coins</div>
+            <button class="play-btn">Play Now</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    window.openGameModal = function(gameId) {
+      selectedGame = games.find(g => g.id === gameId);
+      gameModalTitle.textContent = selectedGame.title;
+      gameModalDescription.textContent = `Play to earn ${selectedGame.reward} coins!`;
+      gameModal.classList.add('active');
+    };
+
+    window.closeGameModal = function() {
+      gameModal.classList.remove('active');
+      selectedGame = null;
+    };
+
+    window.startGame = async function() {
+      if (!selectedGame) return;
+      
+      gameModal.classList.remove('active');
+      
+      // Simulate game play
+      alert(`Starting ${selectedGame.title}...\nPlay for 30 seconds to earn ${selectedGame.reward} coins!`);
+      
+      setTimeout(async () => {
+        const userRef = doc(db, 'users', currentUser.uid);
+        await updateDoc(userRef, {
+          coins: increment(selectedGame.reward)
+        });
+        
+        await loadUserBalance();
+        alert(`Congratulations! You earned ${selectedGame.reward} coins!`);
+      }, 30000);
+    };
+
+    window.filterGames = function(category) {
+      document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+      event.target.classList.add('active');
+      
+      if (category === 'all') {
+        renderGames(games);
+      } else {
+        const filtered = games.filter(g => g.category === category);
+        renderGames(filtered);
+      }
+    };
+  </script>
+</body>
+</html>

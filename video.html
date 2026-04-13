@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  
+  <title>Watch Videos & Earn - SewaLink</title>
+  <meta name="description" content="Watch videos and earn coins">
+  
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="theme-color" content="#ef4444">
+  
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Inter', sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #ef4444, #dc2626);
+      min-height: 100vh;
+    }
+
+    .app-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem;
+      background: white;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+
+    .logo {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: #1a1a2e;
+      text-decoration: none;
+    }
+    .logo span {
+      color: #ef4444;
+    }
+
+    .back-btn {
+      background: none;
+      border: none;
+      font-size: 1.5rem;
+      cursor: pointer;
+      color: #1a1a2e;
+    }
+
+    .container {
+      max-width: 800px;
+      margin: 2rem auto;
+      padding: 0 1rem;
+    }
+
+    .balance-card {
+      background: white;
+      border-radius: 20px;
+      padding: 1.5rem;
+      margin-bottom: 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    }
+
+    .balance-label {
+      color: #64748b;
+    }
+
+    .balance-amount {
+      font-size: 2rem;
+      font-weight: 700;
+      color: #ef4444;
+    }
+
+    .categories {
+      display: flex;
+      gap: 0.5rem;
+      margin-bottom: 2rem;
+      flex-wrap: wrap;
+    }
+
+    .category-btn {
+      padding: 0.5rem 1.5rem;
+      border: none;
+      border-radius: 30px;
+      background: rgba(255,255,255,0.2);
+      color: white;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .category-btn.active,
+    .category-btn:hover {
+      background: white;
+      color: #ef4444;
+    }
+
+    .videos-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .video-card {
+      background: white;
+      border-radius: 20px;
+      overflow: hidden;
+      display: flex;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .video-card:hover {
+      transform: translateX(5px);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    }
+
+    .video-thumbnail {
+      width: 160px;
+      height: 120px;
+      background-size: cover;
+      background-position: center;
+      position: relative;
+    }
+
+    .video-duration {
+      position: absolute;
+      bottom: 5px;
+      right: 5px;
+      background: rgba(0,0,0,0.8);
+      color: white;
+      padding: 0.2rem 0.5rem;
+      border-radius: 4px;
+      font-size: 0.8rem;
+    }
+
+    .video-info {
+      flex: 1;
+      padding: 1rem;
+    }
+
+    .video-title {
+      font-size: 1rem;
+      font-weight: 600;
+      margin-bottom: 0.3rem;
+    }
+
+    .video-channel {
+      color: #64748b;
+      font-size: 0.8rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .video-meta {
+      display: flex;
+      gap: 1rem;
+      color: #64748b;
+      font-size: 0.8rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .video-reward {
+      color: #ef4444;
+      font-weight: 700;
+    }
+
+    .watch-btn {
+      background: #ef4444;
+      color: white;
+      border: none;
+      padding: 0.5rem 1rem;
+      border-radius: 30px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .watch-btn:hover {
+      background: #dc2626;
+    }
+
+    .watch-btn.watched {
+      background: #22c55e;
+      pointer-events: none;
+    }
+
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0,0,0,0.9);
+      z-index: 2000;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+
+    .modal.active {
+      display: flex;
+    }
+
+    .modal-content {
+      background: white;
+      border-radius: 20px;
+      padding: 2rem;
+      max-width: 800px;
+      width: 100%;
+    }
+
+    .video-container {
+      position: relative;
+      padding-bottom: 56.25%;
+      height: 0;
+      overflow: hidden;
+      border-radius: 10px;
+      margin-bottom: 1rem;
+    }
+
+    .video-container iframe {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    .modal-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .close-btn {
+      background: #ef4444;
+      color: white;
+      border: none;
+      padding: 0.8rem 2rem;
+      border-radius: 30px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: white;
+      display: flex;
+      justify-content: space-around;
+      padding: 1rem;
+      border-top: 1px solid #f1f5f9;
+    }
+
+    .nav-item {
+      text-decoration: none;
+      color: #64748b;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      font-size: 0.8rem;
+    }
+
+    .nav-item.active {
+      color: #ef4444;
+    }
+
+    .nav-item i {
+      font-size: 1.2rem;
+      margin-bottom: 0.2rem;
+    }
+  </style>
+</head>
+<body>
+  <header class="app-header">
+    <button class="back-btn" onclick="history.back()"><i class="fas fa-arrow-left"></i></button>
+    <a href="index.html" class="logo">SEWA<span>Link</span></a>
+    <div style="width: 24px;"></div>
+  </header>
+
+  <div class="container">
+    <div class="balance-card">
+      <span class="balance-label">Your Balance</span>
+      <span class="balance-amount" id="userBalance">0</span>
+    </div>
+
+    <div class="categories">
+      <button class="category-btn active" onclick="filterVideos('all')">All</button>
+      <button class="category-btn" onclick="filterVideos('tutorial')">Tutorials</button>
+      <button class="category-btn" onclick="filterVideos('entertainment')">Entertainment</button>
+      <button class="category-btn" onclick="filterVideos('education')">Education</button>
+      <button class="category-btn" onclick="filterVideos('music')">Music</button>
+    </div>
+
+    <div id="videosContainer" class="videos-grid">
+      <!-- Videos will be loaded here -->
+    </div>
+  </div>
+
+  <div class="modal" id="videoModal">
+    <div class="modal-content">
+      <div class="video-container" id="videoPlayerContainer">
+        <!-- Video player will be inserted here -->
+      </div>
+      <div class="modal-footer">
+        <span id="videoRewardInfo">Watch to earn 1 coin</span>
+        <button class="close-btn" onclick="closeVideoModal()">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <nav class="bottom-nav">
+    <a href="index.html" class="nav-item"><i class="fas fa-home"></i><span>Home</span></a>
+    <a href="earn.html" class="nav-item active"><i class="fas fa-coins"></i><span>Earn</span></a>
+    <a href="profile.html" class="nav-item"><i class="fas fa-user"></i><span>Profile</span></a>
+  </nav>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+    import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+    import { 
+      getFirestore, 
+      doc, 
+      getDoc, 
+      updateDoc, 
+      increment,
+      addDoc,
+      collection,
+      query,
+      where,
+      getDocs,
+      serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyCVYHKeB4TXobILCAygM8JIVisKqUGiJ1s",
+      authDomain: "sewalink-ead02.firebaseapp.com",
+      projectId: "sewalink-ead02",
+      storageBucket: "sewalink-ead02.firebasestorage.app",
+      messagingSenderId: "682952754486",
+      appId: "1:682952754486:web:c0bba16496d78234aa1f97"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    let currentUser = null;
+    let watchedVideos = new Set();
+    let currentVideo = null;
+    let watchTimer = null;
+
+    const userBalance = document.getElementById('userBalance');
+    const videosContainer = document.getElementById('videosContainer');
+    const videoModal = document.getElementById('videoModal');
+    const videoPlayerContainer = document.getElementById('videoPlayerContainer');
+    const videoRewardInfo = document.getElementById('videoRewardInfo');
+
+    const videos = [
+      {
+        id: 1,
+        title: 'How to Earn Coins Fast',
+        channel: 'SewaLink Official',
+        views: '125K',
+        duration: '2:30',
+        category: 'tutorial',
+        thumbnail: 'https://images.unsplash.com/photo-1550745165-9bc0b252726f?w=400',
+        youtubeId: 'dQw4w9WgXcQ',
+        reward: 1
+      },
+      {
+        id: 2,
+        title: 'Freelancing Tips 2024',
+        channel: 'Work From Home',
+        views: '85K',
+        duration: '5:15',
+        category: 'education',
+        thumbnail: 'https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=400',
+        youtubeId: 'dQw4w9WgXcQ',
+        reward: 1
+      },
+      {
+        id: 3,
+        title: 'Passive Income Ideas',
+        channel: 'Finance Guru',
+        views: '150K',
+        duration: '3:45',
+        category: 'education',
+        thumbnail: 'https://images.unsplash.com/photo-1579621970563-ebec7560ff3e?w=400',
+        youtubeId: 'dQw4w9WgXcQ',
+        reward: 1
+      },
+      {
+        id: 4,
+        title: 'SewaLink Tutorial',
+        channel: 'Platform Guide',
+        views: '52K',
+        duration: '4:20',
+        category: 'tutorial',
+        thumbnail: 'https://images.unsplash.com/photo-1432888498266-38ffec3eaf0a?w=400',
+        youtubeId: 'dQw4w9WgXcQ',
+        reward: 1
+      },
+      {
+        id: 5,
+        title: 'Music Mix 2024',
+        channel: 'Music Station',
+        views: '250K',
+        duration: '10:00',
+        category: 'music',
+        thumbnail: 'https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=400',
+        youtubeId: 'dQw4w9WgXcQ',
+        reward: 2
+      },
+      {
+        id: 6,
+        title: 'Funny Compilation',
+        channel: 'Comedy World',
+        views: '500K',
+        duration: '8:30',
+        category: 'entertainment',
+        thumbnail: 'https://images.unsplash.com/photo-1527224857830-43a7acc85260?w=400',
+        youtubeId: 'dQw4w9WgXcQ',
+        reward: 1
+      }
+    ];
+
+    onAuthStateChanged(auth, async (user) => {
+      if (user) {
+        currentUser = user;
+        await loadUserData();
+        await loadWatchedVideos();
+        renderVideos(videos);
+      } else {
+        window.location.href = 'sign-in.html?redirect=video.html';
+      }
+    });
+
+    async function loadUserData() {
+      const userRef = doc(db, 'users', currentUser.uid);
+      const userSnap = await getDoc(userRef);
+      if (userSnap.exists()) {
+        userBalance.textContent = userSnap.data().coins || 0;
+      }
+    }
+
+    async function loadWatchedVideos() {
+      const watchesQuery = query(
+        collection(db, 'videoWatches'),
+        where('userId', '==', currentUser.uid)
+      );
+      const watchesSnap = await getDocs(watchesQuery);
+      watchesSnap.forEach(doc => {
+        watchedVideos.add(doc.data().videoId);
+      });
+    }
+
+    function renderVideos(videosToRender) {
+      videosContainer.innerHTML = videosToRender.map(video => {
+        const isWatched = watchedVideos.has(video.id);
+        return `
+          <div class="video-card" onclick="${isWatched ? '' : 'openVideoModal(' + video.id + ')'}">
+            <div class="video-thumbnail" style="background-image: url('${video.thumbnail}')">
+              <span class="video-duration">${video.duration}</span>
+            </div>
+            <div class="video-info">
+              <h3 class="video-title">${video.title}</h3>
+              <div class="video-channel">${video.channel}</div>
+              <div class="video-meta">
+                <span>${video.views} views</span>
+                <span>•</span>
+                <span>${video.category}</span>
+              </div>
+              <div style="display: flex; justify-content: space-between; align-items: center;">
+                <span class="video-reward">+${video.reward} coin${video.reward > 1 ? 's' : ''}</span>
+                <button class="watch-btn ${isWatched ? 'watched' : ''}" ${isWatched ? 'disabled' : ''}>
+                  ${isWatched ? '✓ Watched' : 'Watch Now'}
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    window.openVideoModal = function(videoId) {
+      currentVideo = videos.find(v => v.id === videoId);
+      
+      videoPlayerContainer.innerHTML = `
+        <iframe src="https://www.youtube.com/embed/${currentVideo.youtubeId}?autoplay=1" 
+                frameborder="0" 
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                allowfullscreen></iframe>
+      `;
+      
+      videoRewardInfo.textContent = `Watch the full video (${currentVideo.duration}) to earn ${currentVideo.reward} coin${currentVideo.reward > 1 ? 's' : ''}`;
+      videoModal.classList.add('active');
+
+      // Convert duration to seconds
+      const durationParts = currentVideo.duration.split(':');
+      const seconds = parseInt(durationParts[0]) * 60 + parseInt(durationParts[1]);
+      
+      watchTimer = setTimeout(async () => {
+        if (!watchedVideos.has(currentVideo.id)) {
+          watchedVideos.add(currentVideo.id);
+          
+          const userRef = doc(db, 'users', currentUser.uid);
+          await updateDoc(userRef, {
+            coins: increment(currentVideo.reward)
+          });
+
+          await addDoc(collection(db, 'videoWatches'), {
+            userId: currentUser.uid,
+            videoId: currentVideo.id,
+            watchedAt: serverTimestamp()
+          });
+
+          await addDoc(collection(db, 'earnings'), {
+            userId: currentUser.uid,
+            amount: currentVideo.reward,
+            description: `Watched video: ${currentVideo.title}`,
+            timestamp: serverTimestamp()
+          });
+
+          await loadUserData();
+          renderVideos(videos);
+          
+          alert(`You earned ${currentVideo.reward} coin${currentVideo.reward > 1 ? 's' : ''}!`);
+          closeVideoModal();
+        }
+      }, seconds * 1000);
+    };
+
+    window.closeVideoModal = function() {
+      if (watchTimer) {
+        clearTimeout(watchTimer);
+      }
+      videoModal.classList.remove('active');
+      videoPlayerContainer.innerHTML = '';
+      currentVideo = null;
+    };
+
+    window.filterVideos = function(category) {
+      document.querySelectorAll('.category-btn').forEach(btn => btn.classList.remove('active'));
+      event.target.classList.add('active');
+      
+      if (category === 'all') {
+        renderVideos(videos);
+      } else {
+        const filtered = videos.filter(v => v.category === category);
+        renderVideos(filtered);
+      }
+    };
+  </script>
+</body>
+</html>

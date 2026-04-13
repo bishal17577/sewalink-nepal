@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Product Details - SEWALINK</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Inter', sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+    }
+
+    .app-wrapper {
+      position: relative;
+      min-height: 100vh;
+      padding-bottom: 100px;
+    }
+
+    /* Product Image Gallery */
+    .gallery-section {
+      position: relative;
+      height: 350px;
+      overflow: hidden;
+    }
+
+    .gallery-container {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scrollbar-width: none;
+    }
+
+    .gallery-container::-webkit-scrollbar {
+      display: none;
+    }
+
+    .gallery-item {
+      flex: 0 0 100%;
+      height: 100%;
+      scroll-snap-align: start;
+      position: relative;
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .gallery-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(to bottom, transparent 60%, rgba(0,0,0,0.5));
+    }
+
+    .back-btn {
+      position: absolute;
+      top: 20px;
+      left: 20px;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.3);
+      backdrop-filter: blur(5px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      text-decoration: none;
+      z-index: 10;
+    }
+
+    .favorite-btn {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.3);
+      backdrop-filter: blur(5px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      border: none;
+      cursor: pointer;
+      z-index: 10;
+      font-size: 1.2rem;
+    }
+
+    .gallery-dots {
+      position: absolute;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 0.5rem;
+      z-index: 10;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.5);
+      transition: all 0.3s ease;
+    }
+
+    .dot.active {
+      width: 20px;
+      border-radius: 10px;
+      background: white;
+    }
+
+    /* Product Info Card */
+    .product-info-card {
+      background: white;
+      border-radius: 30px 30px 0 0;
+      margin-top: -30px;
+      padding: 2rem 1.5rem;
+      position: relative;
+      z-index: 20;
+    }
+
+    .product-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: start;
+      margin-bottom: 1rem;
+    }
+
+    .product-title {
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: #1a1a2e;
+      flex: 1;
+    }
+
+    .product-price {
+      font-size: 2rem;
+      font-weight: 800;
+      color: #667eea;
+    }
+
+    .product-meta {
+      display: flex;
+      gap: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .meta-item {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: #666;
+      font-size: 0.9rem;
+    }
+
+    .rating {
+      display: flex;
+      align-items: center;
+      gap: 0.2rem;
+      color: #f6b93b;
+    }
+
+    .shop-info {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      background: #f8f9fa;
+      border-radius: 20px;
+      padding: 1rem;
+      margin: 1.5rem 0;
+      cursor: pointer;
+    }
+
+    .shop-avatar {
+      width: 60px;
+      height: 60px;
+      border-radius: 15px;
+      object-fit: cover;
+    }
+
+    .shop-details {
+      flex: 1;
+    }
+
+    .shop-name {
+      font-weight: 700;
+      font-size: 1.1rem;
+      margin-bottom: 0.2rem;
+    }
+
+    .shop-status {
+      font-size: 0.8rem;
+      color: #4CAF50;
+    }
+
+    .product-description {
+      margin: 1.5rem 0;
+    }
+
+    .product-description h3 {
+      margin-bottom: 0.5rem;
+      font-size: 1.1rem;
+    }
+
+    .product-description p {
+      line-height: 1.6;
+      color: #4a4a4a;
+    }
+
+    .product-specs {
+      background: #f8f9fa;
+      border-radius: 20px;
+      padding: 1.5rem;
+      margin: 1.5rem 0;
+    }
+
+    .spec-item {
+      display: flex;
+      justify-content: space-between;
+      padding: 0.8rem 0;
+      border-bottom: 1px solid #e0e0e0;
+    }
+
+    .spec-item:last-child {
+      border-bottom: none;
+    }
+
+    .spec-label {
+      color: #666;
+      font-weight: 500;
+    }
+
+    .spec-value {
+      font-weight: 600;
+      color: #1a1a2e;
+    }
+
+    .delivery-info {
+      display: flex;
+      gap: 1rem;
+      margin: 1.5rem 0;
+    }
+
+    .delivery-option {
+      flex: 1;
+      text-align: center;
+      padding: 1rem;
+      background: #f8f9fa;
+      border-radius: 15px;
+    }
+
+    .delivery-option i {
+      font-size: 1.5rem;
+      color: #667eea;
+      margin-bottom: 0.5rem;
+    }
+
+    .quantity-selector {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      margin: 1.5rem 0;
+    }
+
+    .quantity-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: #f0f0f0;
+      border: none;
+      font-size: 1.2rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .quantity-btn:hover {
+      background: #667eea;
+      color: white;
+    }
+
+    .quantity {
+      font-size: 1.2rem;
+      font-weight: 600;
+    }
+
+    .action-buttons {
+      display: flex;
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+
+    .btn-primary, .btn-secondary {
+      flex: 1;
+      padding: 1.2rem;
+      border-radius: 30px;
+      font-weight: 600;
+      text-align: center;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      border: none;
+      cursor: pointer;
+      font-size: 1rem;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      color: white;
+    }
+
+    .btn-secondary {
+      background: white;
+      color: #667eea;
+      border: 2px solid #667eea;
+    }
+
+    .btn-primary:hover, .btn-secondary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 20px rgba(102,126,234,0.3);
+    }
+
+    /* Related Products */
+    .related-section {
+      padding: 2rem 1.5rem;
+    }
+
+    .related-title {
+      color: white;
+      font-size: 1.3rem;
+      margin-bottom: 1rem;
+    }
+
+    .related-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+      gap: 1rem;
+    }
+
+    .related-card {
+      background: rgba(255,255,255,0.95);
+      border-radius: 15px;
+      padding: 0.8rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .related-card:hover {
+      transform: translateY(-3px);
+    }
+
+    .related-image {
+      width: 100%;
+      aspect-ratio: 1;
+      border-radius: 10px;
+      overflow: hidden;
+      margin-bottom: 0.5rem;
+    }
+
+    .related-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .related-name {
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .related-price {
+      color: #667eea;
+      font-weight: 700;
+    }
+
+    /* Bottom Navigation */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: white;
+      display: flex;
+      justify-content: space-around;
+      padding: 0.7rem 1rem;
+      padding-bottom: calc(0.7rem + env(safe-area-inset-bottom));
+      border-top: 1px solid #f0f0f0;
+      z-index: 1000;
+    }
+
+    .nav-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-decoration: none;
+      color: #4a4a4a;
+      font-size: 0.7rem;
+      gap: 0.2rem;
+    }
+    
+    .nav-item i {
+      font-size: 1.3rem;
+    }
+    
+    .nav-item.active {
+      color: #667eea;
+    }
+
+    /* Loading */
+    .loading {
+      text-align: center;
+      padding: 3rem;
+      color: white;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-wrapper">
+    <!-- Image Gallery -->
+    <div class="gallery-section">
+      <div class="gallery-container" id="galleryContainer"></div>
+      <div class="gallery-overlay"></div>
+      <a href="javascript:history.back()" class="back-btn"><i class="fas fa-arrow-left"></i></a>
+      <button class="favorite-btn" onclick="toggleFavorite()">
+        <i class="far fa-heart"></i>
+      </button>
+      <div class="gallery-dots" id="galleryDots"></div>
+    </div>
+
+    <!-- Product Info -->
+    <div class="product-info-card" id="productInfo"></div>
+
+    <!-- Related Products -->
+    <div class="related-section">
+      <h3 class="related-title">You may also like</h3>
+      <div class="related-grid" id="relatedProducts"></div>
+    </div>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav">
+      <a href="index.html" class="nav-item">
+        <i class="fas fa-home"></i>
+        <span>Home</span>
+      </a>
+      <a href="shop.html" class="nav-item active">
+        <i class="fas fa-store"></i>
+        <span>Shop</span>
+      </a>
+      <a href="notifications.html" class="nav-item">
+        <i class="fas fa-bell"></i>
+        <span>Alerts</span>
+      </a>
+      <a href="chat.html" class="nav-item">
+        <i class="fas fa-comment"></i>
+        <span>Chat</span>
+      </a>
+      <a href="profile.html" class="nav-item">
+        <i class="fas fa-user"></i>
+        <span>Profile</span>
+      </a>
+    </nav>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+    import { getAuth } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+    import { 
+      getFirestore, 
+      doc, 
+      getDoc, 
+      collection, 
+      query, 
+      where, 
+      getDocs,
+      updateDoc,
+      increment 
+    } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyCVYHKeB4TXobILCAygM8JIVisKqUGiJ1s",
+      authDomain: "sewalink-ead02.firebaseapp.com",
+      projectId: "sewalink-ead02",
+      storageBucket: "sewalink-ead02.firebasestorage.app",
+      messagingSenderId: "682952754486",
+      appId: "1:682952754486:web:c0bba16496d78234aa1f97"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    // Get product ID from URL
+    const urlParams = new URLSearchParams(window.location.search);
+    const productId = urlParams.get('id');
+
+    // DOM Elements
+    const galleryContainer = document.getElementById('galleryContainer');
+    const galleryDots = document.getElementById('galleryDots');
+    const productInfo = document.getElementById('productInfo');
+    const relatedProducts = document.getElementById('relatedProducts');
+
+    let currentProduct = null;
+    let currentShop = null;
+    let quantity = 1;
+
+    // Helper Functions
+    function escapeHTML(str) {
+      if (!str) return '';
+      return str.replace(/[&<>]/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;' })[c]);
+    }
+
+    function formatPrice(price) {
+      return `रु ${Number(price || 0).toLocaleString('en-IN')}`;
+    }
+
+    // Load Product Data
+    async function loadProductData() {
+      if (!productId) {
+        window.location.href = 'shop.html';
+        return;
+      }
+
+      try {
+        // Increment view count
+        const productRef = doc(db, 'products', productId);
+        await updateDoc(productRef, {
+          views: increment(1)
+        });
+
+        const productSnap = await getDoc(productRef);
+
+        if (!productSnap.exists()) {
+          alert('Product not found');
+          window.location.href = 'shop.html';
+          return;
+        }
+
+        currentProduct = { id: productSnap.id, ...productSnap.data() };
+
+        // Load shop data
+        if (currentProduct.shopId) {
+          const shopRef = doc(db, 'shops', currentProduct.shopId);
+          const shopSnap = await getDoc(shopRef);
+          if (shopSnap.exists()) {
+            currentShop = { id: shopSnap.id, ...shopSnap.data() };
+          }
+        }
+
+        // Render gallery
+        renderGallery(currentProduct.images || [currentProduct.image || 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e']);
+
+        // Render product info
+        renderProductInfo(currentProduct, currentShop);
+
+        // Load related products
+        await loadRelatedProducts(currentProduct.category, currentProduct.shopId);
+
+      } catch (error) {
+        console.error('Error loading product:', error);
+        alert('Failed to load product');
+      }
+    }
+
+    function renderGallery(images) {
+      let galleryHtml = '';
+      let dotsHtml = '';
+
+      images.forEach((image, index) => {
+        galleryHtml += `
+          <div class="gallery-item">
+            <img src="${image}" alt="Product image ${index + 1}">
+          </div>
+        `;
+        dotsHtml += `<span class="dot ${index === 0 ? 'active' : ''}" data-index="${index}"></span>`;
+      });
+
+      galleryContainer.innerHTML = galleryHtml;
+      galleryDots.innerHTML = dotsHtml;
+
+      // Update dots on scroll
+      galleryContainer.addEventListener('scroll', () => {
+        const scrollPosition = galleryContainer.scrollLeft;
+        const itemWidth = galleryContainer.clientWidth;
+        const currentIndex = Math.round(scrollPosition / itemWidth);
+        
+        document.querySelectorAll('.dot').forEach((dot, index) => {
+          dot.classList.toggle('active', index === currentIndex);
+        });
+      });
+    }
+
+    function renderProductInfo(product, shop) {
+      productInfo.innerHTML = `
+        <div class="product-header">
+          <h1 class="product-title">${escapeHTML(product.name)}</h1>
+          <div class="product-price">${formatPrice(product.price)}</div>
+        </div>
+
+        <div class="product-meta">
+          <div class="meta-item">
+            <i class="fas fa-star rating"></i>
+            <span>${product.rating || '0'} (${product.reviews || 0} reviews)</span>
+          </div>
+          <div class="meta-item">
+            <i class="fas fa-eye"></i>
+            <span>${product.views || 0} views</span>
+          </div>
+          <div class="meta-item">
+            <i class="fas fa-shopping-bag"></i>
+            <span>${product.sold || 0} sold</span>
+          </div>
+        </div>
+
+        ${shop ? `
+        <div class="shop-info" onclick="window.location.href='view-shop.html?id=${shop.id}'">
+          <img src="${shop.coverImage || 'https://images.unsplash.com/photo-1441986300917-64674bd600d8'}" class="shop-avatar">
+          <div class="shop-details">
+            <div class="shop-name">${escapeHTML(shop.shopName)}</div>
+            <div class="shop-status">
+              <i class="fas fa-circle" style="color: ${shop.isOpen ? '#4CAF50' : '#ff6b6b'}; font-size: 0.5rem;"></i>
+              ${shop.isOpen ? 'Open now' : 'Closed'}
+            </div>
+          </div>
+          <i class="fas fa-chevron-right"></i>
+        </div>
+        ` : ''}
+
+        <div class="product-description">
+          <h3>Description</h3>
+          <p>${escapeHTML(product.description || 'No description available.')}</p>
+        </div>
+
+        ${product.specs ? `
+        <div class="product-specs">
+          <h3 style="margin-bottom: 1rem;">Specifications</h3>
+          ${Object.entries(product.specs).map(([key, value]) => `
+            <div class="spec-item">
+              <span class="spec-label">${escapeHTML(key)}</span>
+              <span class="spec-value">${escapeHTML(value)}</span>
+            </div>
+          `).join('')}
+        </div>
+        ` : ''}
+
+        <div class="delivery-info">
+          <div class="delivery-option">
+            <i class="fas fa-truck"></i>
+            <div>Free Delivery</div>
+            <small style="color: #666;">on orders > रु 1000</small>
+          </div>
+          <div class="delivery-option">
+            <i class="fas fa-undo-alt"></i>
+            <div>7 Days Return</div>
+            <small style="color: #666;">easy returns</small>
+          </div>
+        </div>
+
+        <div class="quantity-selector">
+          <button class="quantity-btn" onclick="updateQuantity(-1)">−</button>
+          <span class="quantity" id="quantity">1</span>
+          <button class="quantity-btn" onclick="updateQuantity(1)">+</button>
+        </div>
+
+        <div class="action-buttons">
+          <button class="btn-primary" onclick="addToCart()">
+            <i class="fas fa-shopping-cart"></i> Add to Cart
+          </button>
+          <button class="btn-secondary" onclick="buyNow()">
+            Buy Now
+          </button>
+        </div>
+      `;
+    }
+
+    async function loadRelatedProducts(category, shopId) {
+      try {
+        const productsRef = collection(db, 'products');
+        const q = query(
+          productsRef,
+          where('category', '==', category),
+          where('shopId', '==', shopId),
+          limit(4)
+        );
+        const snapshot = await getDocs(q);
+
+        if (snapshot.empty) {
+          relatedProducts.innerHTML = '<p style="color: white;">No related products</p>';
+          return;
+        }
+
+        let html = '';
+        snapshot.forEach(doc => {
+          if (doc.id !== productId) {
+            const product = doc.data();
+            html += `
+              <a href="open-product.html?id=${doc.id}" class="related-card">
+                <div class="related-image">
+                  <img src="${product.images?.[0] || product.image || 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e'}" alt="${product.name}">
+                </div>
+                <div class="related-name">${escapeHTML(product.name)}</div>
+                <div class="related-price">${formatPrice(product.price)}</div>
+              </a>
+            `;
+          }
+        });
+        relatedProducts.innerHTML = html || '<p style="color: white;">No related products</p>';
+      } catch (error) {
+        console.error('Error loading related products:', error);
+      }
+    }
+
+    // Quantity update
+    window.updateQuantity = function(change) {
+      const newQuantity = quantity + change;
+      if (newQuantity >= 1 && newQuantity <= (currentProduct?.stock || 99)) {
+        quantity = newQuantity;
+        document.getElementById('quantity').textContent = quantity;
+      }
+    };
+
+    // Add to cart
+    window.addToCart = function() {
+      // Implement cart functionality
+      alert(`Added ${quantity} item(s) to cart!`);
+    };
+
+    // Buy now
+    window.buyNow = function() {
+      window.location.href = `checkout.html?product=${productId}&quantity=${quantity}`;
+    };
+
+    // Toggle favorite
+    window.toggleFavorite = function() {
+      const btn = document.querySelector('.favorite-btn i');
+      btn.classList.toggle('far');
+      btn.classList.toggle('fas');
+    };
+
+    // Load data
+    loadProductData();
+  </script>
+</body>
+</html>

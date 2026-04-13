@@ -1,0 +1,1163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>SEWALINK Shop - Buy & Sell Products</title>
+  <meta name="description" content="Discover unique products from local shops and freelancers">
+  
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="theme-color" content="#0f172a">
+  
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <style>
+    /* ========== SEWALINK SHOP DESIGN SYSTEM ========== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" opacity="0.05"><path d="M10 10 L90 10 L90 90 L10 90 Z" fill="none" stroke="white" stroke-width="2"/><circle cx="50" cy="50" r="40" fill="none" stroke="white" stroke-width="2"/></svg>');
+      background-size: 50px 50px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .app-wrapper {
+      position: relative;
+      z-index: 10;
+      min-height: 100vh;
+      padding: 1rem;
+      padding-bottom: 80px;
+    }
+
+    /* ---------- Top Header ---------- */
+    .app-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.8rem 1rem;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-radius: 100px;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      z-index: 100;
+    }
+
+    .logo {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: #1a1a2e;
+      text-decoration: none;
+      letter-spacing: -0.5px;
+    }
+
+    .logo span {
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+    }
+
+    .icon-btn {
+      background: rgba(102, 126, 234, 0.1);
+      border: none;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #667eea;
+      font-size: 1.2rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      position: relative;
+      text-decoration: none;
+    }
+
+    .profile-container {
+      position: relative;
+      display: inline-block;
+    }
+
+    .profile-avatar {
+      width: 45px;
+      height: 45px;
+      border-radius: 50%;
+      cursor: pointer;
+      border: 3px solid white;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      object-fit: cover;
+    }
+
+    /* ---------- Profile Dropdown ---------- */
+    .dropdown-menu {
+      position: absolute;
+      top: 55px;
+      right: 0;
+      background: white;
+      border-radius: 20px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+      width: 280px;
+      padding: 0.75rem;
+      display: none;
+      z-index: 1000;
+      border: 1px solid rgba(0,0,0,0.05);
+    }
+
+    .dropdown-menu.show {
+      display: block;
+      animation: slideDown 0.3s ease;
+    }
+
+    @keyframes slideDown {
+      from { opacity: 0; transform: translateY(-10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .user-info {
+      padding: 1rem;
+      border-bottom: 1px solid #f0f0f0;
+    }
+
+    .user-name {
+      font-weight: 700;
+      color: #1a1a2e;
+      font-size: 1rem;
+    }
+
+    .user-email {
+      font-size: 0.8rem;
+      color: #666;
+      margin-top: 0.2rem;
+    }
+
+    .dropdown-item {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.75rem 1rem;
+      text-decoration: none;
+      color: #4a4a4a;
+      font-size: 0.9rem;
+      border-radius: 12px;
+      transition: all 0.2s ease;
+    }
+
+    .dropdown-item:hover {
+      background: linear-gradient(135deg, #667eea10, #764ba210);
+      color: #667eea;
+      transform: translateX(5px);
+    }
+
+    .logout-btn {
+      width: 100%;
+      background: none;
+      border: none;
+      text-align: left;
+      padding: 0.75rem 1rem;
+      color: #ff6b6b;
+      border-top: 1px solid #f0f0f0;
+      margin-top: 0.25rem;
+      border-radius: 12px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 0.9rem;
+    }
+
+    /* ---------- Bottom Navigation ---------- */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      padding: 0.7rem 1rem;
+      padding-bottom: calc(0.7rem + env(safe-area-inset-bottom));
+      border-top: 1px solid rgba(255, 255, 255, 0.2);
+      box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.1);
+      z-index: 1000;
+    }
+
+    .nav-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-decoration: none;
+      color: #4a4a4a;
+      font-size: 0.7rem;
+      gap: 0.2rem;
+      padding: 0.3rem 0.5rem;
+      border-radius: 12px;
+      transition: all 0.3s ease;
+      position: relative;
+    }
+
+    .nav-item i {
+      font-size: 1.3rem;
+    }
+
+    .nav-item.active {
+      color: #667eea;
+    }
+
+    .nav-item span {
+      font-size: 0.65rem;
+      font-weight: 500;
+    }
+
+    .notification-badge {
+      position: absolute;
+      top: -5px;
+      right: -5px;
+      background: #ff6b6b;
+      color: white;
+      font-size: 0.6rem;
+      font-weight: 600;
+      min-width: 18px;
+      height: 18px;
+      border-radius: 9px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 4px;
+      border: 2px solid white;
+    }
+
+    /* ---------- Main Container ---------- */
+    .container {
+      max-width: 600px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 10;
+    }
+
+    /* ---------- Search Section ---------- */
+    .search-section {
+      margin-bottom: 1.5rem;
+    }
+
+    .search-label {
+      font-size: 0.9rem;
+      color: rgba(255,255,255,0.9);
+      margin-bottom: 0.5rem;
+      display: block;
+      font-weight: 500;
+      letter-spacing: 0.5px;
+    }
+
+    .search-box {
+      display: flex;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 60px;
+      padding: 0.8rem 1.2rem;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    }
+
+    .search-box i {
+      color: #667eea;
+      margin-right: 0.8rem;
+      font-size: 1.1rem;
+    }
+
+    .search-box input {
+      width: 100%;
+      border: none;
+      background: transparent;
+      font-size: 1rem;
+      color: #1a1a2e;
+    }
+
+    .search-box input::placeholder {
+      color: #999;
+    }
+
+    .search-box input:focus {
+      outline: none;
+    }
+
+    /* ---------- Filter Chips ---------- */
+    .filter-chips {
+      display: flex;
+      gap: 0.5rem;
+      overflow-x: auto;
+      padding: 1rem 0;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+
+    .filter-chips::-webkit-scrollbar {
+      display: none;
+    }
+
+    .chip {
+      background: rgba(255,255,255,0.2);
+      color: white;
+      padding: 0.5rem 1.2rem;
+      border-radius: 30px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .chip.active {
+      background: white;
+      color: #667eea;
+    }
+
+    /* ---------- Section Indicators ---------- */
+    .shop-indicator {
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      color: white;
+      padding: 0.6rem 2rem;
+      border-radius: 40px;
+      display: inline-block;
+      font-weight: 700;
+      font-size: 1rem;
+      margin-bottom: 1rem;
+      box-shadow: 0 10px 20px rgba(102,126,234,0.3);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .product-indicator {
+      background: linear-gradient(135deg, #f6b93b, #e58e26);
+      color: white;
+      padding: 0.6rem 2rem;
+      border-radius: 40px;
+      display: inline-block;
+      font-weight: 700;
+      font-size: 1rem;
+      margin-bottom: 1rem;
+      box-shadow: 0 10px 20px rgba(229,142,38,0.3);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    /* ---------- Section Headers ---------- */
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 1.5rem 0 1rem;
+    }
+
+    .section-header h2 {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: white;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+
+    .view-all {
+      color: rgba(255,255,255,0.8);
+      font-size: 0.85rem;
+      text-decoration: none;
+    }
+
+    /* ---------- Shop Cards ---------- */
+    .shop-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .shop-card {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 20px;
+      padding: 1rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-decoration: none;
+      color: inherit;
+      display: block;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .shop-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+      transition: left 0.5s ease;
+    }
+
+    .shop-card:hover {
+      transform: translateY(-5px) scale(1.02);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+    }
+
+    .shop-card:hover::before {
+      left: 100%;
+    }
+
+    .shop-image {
+      width: 100%;
+      height: 120px;
+      border-radius: 15px;
+      overflow: hidden;
+      margin-bottom: 0.8rem;
+      position: relative;
+    }
+
+    .shop-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .shop-badge {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      background: #4CAF50;
+      color: white;
+      padding: 0.2rem 0.5rem;
+      border-radius: 12px;
+      font-size: 0.6rem;
+      font-weight: 600;
+    }
+
+    .shop-card h3 {
+      font-size: 1rem;
+      font-weight: 700;
+      color: #1a1a2e;
+      margin-bottom: 0.3rem;
+    }
+
+    .shop-category {
+      font-size: 0.7rem;
+      color: #667eea;
+      font-weight: 600;
+      margin-bottom: 0.3rem;
+    }
+
+    .shop-rating {
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+      font-size: 0.75rem;
+      color: #f6b93b;
+      margin-bottom: 0.3rem;
+    }
+
+    .shop-location {
+      font-size: 0.65rem;
+      color: #666;
+      display: flex;
+      align-items: center;
+      gap: 0.2rem;
+    }
+
+    /* ---------- Product Cards ---------- */
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+      gap: 0.8rem;
+      margin-bottom: 2rem;
+    }
+
+    .product-card {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 18px;
+      padding: 0.8rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-decoration: none;
+      color: inherit;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .product-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+    }
+
+    .product-image {
+      width: 100%;
+      aspect-ratio: 1;
+      border-radius: 12px;
+      overflow: hidden;
+      margin-bottom: 0.5rem;
+      position: relative;
+    }
+
+    .product-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .product-tag {
+      position: absolute;
+      top: 5px;
+      left: 5px;
+      background: #ff6b6b;
+      color: white;
+      padding: 0.2rem 0.5rem;
+      border-radius: 10px;
+      font-size: 0.5rem;
+      font-weight: 600;
+    }
+
+    .product-card h4 {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #1a1a2e;
+      margin-bottom: 0.2rem;
+    }
+
+    .product-price {
+      font-size: 1rem;
+      font-weight: 700;
+      color: #667eea;
+      margin-bottom: 0.2rem;
+    }
+
+    .product-sold {
+      font-size: 0.6rem;
+      color: #666;
+    }
+
+    /* ---------- Add Shop Button ---------- */
+    .add-shop-btn {
+      position: fixed;
+      bottom: 100px;
+      right: 20px;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      color: white;
+      width: 60px;
+      height: 60px;
+      border-radius: 30px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      box-shadow: 0 10px 30px rgba(102,126,234,0.4);
+      cursor: pointer;
+      transition: all 0.3s ease;
+      z-index: 100;
+      border: none;
+      text-decoration: none;
+    }
+
+    .add-shop-btn:hover {
+      transform: scale(1.1);
+    }
+
+    /* ---------- Loading Skeletons ---------- */
+    .skeleton-card {
+      background: rgba(255,255,255,0.2);
+      border-radius: 20px;
+      padding: 1rem;
+      animation: pulse 1.5s infinite;
+    }
+
+    @keyframes pulse {
+      0%,100% { opacity: 1; }
+      50% { opacity: 0.5; }
+    }
+
+    .skeleton-image {
+      width: 100%;
+      height: 120px;
+      background: rgba(255,255,255,0.3);
+      border-radius: 15px;
+      margin-bottom: 0.8rem;
+    }
+
+    .skeleton-line {
+      height: 16px;
+      background: rgba(255,255,255,0.3);
+      border-radius: 8px;
+      margin-bottom: 10px;
+    }
+
+    /* ---------- Empty States ---------- */
+    .empty-state {
+      text-align: center;
+      padding: 3rem;
+      background: rgba(255,255,255,0.9);
+      backdrop-filter: blur(10px);
+      border-radius: 30px;
+      color: #666;
+      grid-column: 1/-1;
+    }
+
+    .empty-state i {
+      font-size: 3rem;
+      color: #667eea;
+      margin-bottom: 1rem;
+    }
+
+    .empty-state button {
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      color: white;
+      border: none;
+      padding: 0.8rem 2rem;
+      border-radius: 30px;
+      font-weight: 600;
+      margin-top: 1rem;
+      cursor: pointer;
+    }
+
+    /* ---------- Bottom Padding ---------- */
+    .bottom-padding {
+      height: 20px;
+    }
+
+    @media (min-width: 768px) {
+      .bottom-nav {
+        max-width: 400px;
+        left: 50%;
+        transform: translateX(-50%);
+        border-radius: 40px 40px 0 0;
+      }
+      
+      .shop-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+      
+      .product-grid {
+        grid-template-columns: repeat(5, 1fr);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-wrapper">
+    <!-- Top Header -->
+    <header class="app-header">
+      <a href="index.html" class="logo">SEWA<span>Link</span></a>
+      <div class="header-actions">
+        <a href="cart.html" class="icon-btn">
+          <i class="fas fa-shopping-cart"></i>
+          <span class="notification-badge" id="cartBadge" style="display: none;">0</span>
+        </a>
+        <div id="authUI"></div>
+      </div>
+    </header>
+
+    <!-- Main Container -->
+    <div class="container">
+      <!-- Search Section -->
+      <div class="search-section">
+        <div class="search-label">🔍 search shops & products</div>
+        <div class="search-box">
+          <i class="fas fa-search"></i>
+          <input type="text" id="searchInput" placeholder="Search by name, category, location...">
+        </div>
+      </div>
+
+      <!-- Filter Chips -->
+      <div class="filter-chips" id="filterChips">
+        <span class="chip active" data-filter="all">All</span>
+        <span class="chip" data-filter="electronics">📱 Electronics</span>
+        <span class="chip" data-filter="fashion">👕 Fashion</span>
+        <span class="chip" data-filter="food">🍔 Food</span>
+        <span class="chip" data-filter="handmade">🎨 Handmade</span>
+        <span class="chip" data-filter="services">🔧 Services</span>
+      </div>
+
+      <!-- Shop Indicator -->
+      <div class="shop-indicator">🏪 FEATURED SHOPS</div>
+
+      <!-- Featured Shops -->
+      <div class="section-header">
+        <h2>⭐ Popular Shops</h2>
+        <a href="all-shops.html" class="view-all">View All →</a>
+      </div>
+      
+      <div id="featuredShops" class="shop-grid"></div>
+
+      <!-- Product Indicator -->
+      <div class="product-indicator">📦 POPULAR PRODUCTS</div>
+
+      <!-- Popular Products -->
+      <div class="section-header">
+        <h2>🔥 Trending Now</h2>
+        <a href="all-products.html" class="view-all">View All →</a>
+      </div>
+      
+      <div id="popularProducts" class="product-grid"></div>
+
+      <!-- Nearby Shops -->
+      <div class="section-header">
+        <h2>📍 Near You</h2>
+        <a href="nearby-shops.html" class="view-all">View All →</a>
+      </div>
+      
+      <div id="nearbyShops" class="shop-grid"></div>
+    </div>
+
+    <!-- Add Shop Button -->
+    <a href="add-shop.html" class="add-shop-btn" id="addShopBtn" style="display: none;">
+      <i class="fas fa-plus"></i>
+    </a>
+
+    <!-- Bottom Padding -->
+    <div class="bottom-padding"></div>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav">
+      <a href="index.html" class="nav-item">
+        <i class="fas fa-home"></i>
+        <span>Home</span>
+      </a>
+      <a href="shop.html" class="nav-item active">
+        <i class="fas fa-store"></i>
+        <span>Shop</span>
+      </a>
+      <a href="messages.html" class="nav-item">
+        <i class="fas fa-comment"></i>
+        <span>Chat</span>
+        <span id="messagesNavBadge" class="notification-badge" style="display: none;">0</span>
+      </a>
+      <a href="notification.html" class="nav-item">
+        <i class="fas fa-bell"></i>
+        <span>Alerts</span>
+        <span id="notificationsNavBadge" class="notification-badge" style="display: none;">0</span>
+      </a>
+      <a href="profile.html" class="nav-item">
+        <i class="fas fa-user"></i>
+        <span>Profile</span>
+      </a>
+    </nav>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+    import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+    import { 
+      getFirestore, 
+      collection, 
+      query, 
+      where, 
+      orderBy, 
+      limit, 
+      getDocs,
+      doc,
+      getDoc 
+    } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyCVYHKeB4TXobILCAygM8JIVisKqUGiJ1s",
+      authDomain: "sewalink-ead02.firebaseapp.com",
+      projectId: "sewalink-ead02",
+      storageBucket: "sewalink-ead02.firebasestorage.app",
+      messagingSenderId: "682952754486",
+      appId: "1:682952754486:web:c0bba16496d78234aa1f97"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    // DOM Elements
+    const authUI = document.getElementById('authUI');
+    const featuredShops = document.getElementById('featuredShops');
+    const popularProducts = document.getElementById('popularProducts');
+    const nearbyShops = document.getElementById('nearbyShops');
+    const searchInput = document.getElementById('searchInput');
+    const filterChips = document.querySelectorAll('.chip');
+    const addShopBtn = document.getElementById('addShopBtn');
+    const messagesNavBadge = document.getElementById('messagesNavBadge');
+    const notificationsNavBadge = document.getElementById('notificationsNavBadge');
+
+    let currentUser = null;
+
+    // Helper Functions
+    function escapeHTML(str) {
+      if (!str) return '';
+      return str.replace(/[&<>]/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;' })[c]);
+    }
+
+    function formatPrice(price) {
+      return `रु ${Number(price || 0).toLocaleString('en-IN')}`;
+    }
+
+    // Render Auth UI
+    async function renderAuthUI(user) {
+      if (user) {
+        currentUser = user;
+        try {
+          const userRef = doc(db, 'users', user.uid);
+          const userSnap = await getDoc(userRef);
+          
+          if (!userSnap.exists()) {
+            await setDoc(userRef, {
+              uid: user.uid,
+              displayName: user.displayName || 'User',
+              email: user.email || '',
+              photoURL: user.photoURL || '',
+              role: 'user',
+              createdAt: serverTimestamp()
+            });
+          }
+
+          authUI.innerHTML = `
+            <div class="profile-container">
+              <img src="${user.photoURL || 'https://ui-avatars.com/api/?name=' + encodeURIComponent(user.displayName || 'User') + '&background=667eea&color=fff&size=45'}" class="profile-avatar" id="avatarTrigger">
+              <div class="dropdown-menu" id="dropdownMenu">
+                <div class="user-info">
+                  <div class="user-name">${escapeHTML(user.displayName || 'User')}</div>
+                  <div class="user-email">${escapeHTML(user.email || '')}</div>
+                </div>
+                <a href="profile.html" class="dropdown-item"><i class="fas fa-user"></i> Profile</a>
+                <a href="my-shop.html" class="dropdown-item"><i class="fas fa-store"></i> My Shop</a>
+                <a href="orders.html" class="dropdown-item"><i class="fas fa-box"></i> Orders</a>
+                <a href="settings.html" class="dropdown-item"><i class="fas fa-cog"></i> Settings</a>
+                <button class="logout-btn" id="logoutBtn"><i class="fas fa-sign-out-alt"></i> Logout</button>
+              </div>
+            </div>
+          `;
+
+          const avatar = document.getElementById('avatarTrigger');
+          const dropdown = document.getElementById('dropdownMenu');
+          
+          avatar?.addEventListener('click', (e) => {
+            e.stopPropagation();
+            dropdown?.classList.toggle('show');
+          });
+
+          document.addEventListener('click', (e) => {
+            if (!avatar?.contains(e.target) && !dropdown?.contains(e.target)) {
+              dropdown?.classList.remove('show');
+            }
+          });
+
+          document.getElementById('logoutBtn')?.addEventListener('click', async () => {
+            await signOut(auth);
+            window.location.reload();
+          });
+
+          // Check if user has shop
+          await checkUserShop(user.uid);
+
+        } catch (error) {
+          console.error('Auth error:', error);
+        }
+      } else {
+        authUI.innerHTML = `
+          <div class="profile-container">
+            <img src="https://ui-avatars.com/api/?name=Guest&background=667eea&color=fff&size=45" class="profile-avatar" id="avatarTrigger">
+            <div class="dropdown-menu" id="dropdownMenu">
+              <div class="user-info">
+                <div class="user-name">Guest</div>
+                <div class="user-email">Please sign in</div>
+              </div>
+              <a href="sign-in.html" class="dropdown-item"><i class="fas fa-sign-in-alt"></i> Sign In</a>
+              <a href="sign-up.html" class="dropdown-item"><i class="fas fa-user-plus"></i> Sign Up</a>
+            </div>
+          </div>
+        `;
+
+        const avatar = document.getElementById('avatarTrigger');
+        const dropdown = document.getElementById('dropdownMenu');
+        
+        avatar?.addEventListener('click', (e) => {
+          e.stopPropagation();
+          dropdown?.classList.toggle('show');
+        });
+
+        document.addEventListener('click', (e) => {
+          if (!avatar?.contains(e.target) && !dropdown?.contains(e.target)) {
+            dropdown?.classList.remove('show');
+          }
+        });
+      }
+    }
+
+    // Check if user has shop
+    async function checkUserShop(userId) {
+      try {
+        const shopsQuery = query(collection(db, 'shops'), where('ownerId', '==', userId));
+        const shopsSnap = await getDocs(shopsQuery);
+        
+        if (!shopsSnap.empty) {
+          addShopBtn.style.display = 'flex';
+        }
+      } catch (error) {
+        console.error('Error checking user shop:', error);
+      }
+    }
+
+    // Load Featured Shops
+    async function loadFeaturedShops() {
+      try {
+        featuredShops.innerHTML = `
+          <div class="skeleton-card"><div class="skeleton-image"></div><div class="skeleton-line"></div><div class="skeleton-line" style="width: 60%;"></div></div>
+          <div class="skeleton-card"><div class="skeleton-image"></div><div class="skeleton-line"></div><div class="skeleton-line" style="width: 60%;"></div></div>
+          <div class="skeleton-card"><div class="skeleton-image"></div><div class="skeleton-line"></div><div class="skeleton-line" style="width: 60%;"></div></div>
+          <div class="skeleton-card"><div class="skeleton-image"></div><div class="skeleton-line"></div><div class="skeleton-line" style="width: 60%;"></div></div>
+        `;
+
+        const shopsRef = collection(db, 'shops');
+        const q = query(shopsRef, limit(4));
+        const snapshot = await getDocs(q);
+
+        if (snapshot.empty) {
+          featuredShops.innerHTML = '<div class="empty-state"><i class="fas fa-store"></i><p>No shops yet</p><button onclick="window.location.href=\'add-shop.html\'">Open a Shop</button></div>';
+          return;
+        }
+
+        let html = '';
+        snapshot.forEach(doc => {
+          const shop = doc.data();
+          html += `
+            <a href="view-shop.html?id=${doc.id}" class="shop-card">
+              <div class="shop-image">
+                <img src="${shop.coverImage || 'https://images.unsplash.com/photo-1441986300917-64674bd600d8'}" alt="${shop.shopName || 'Shop'}">
+                ${shop.verified ? '<span class="shop-badge">✓ Verified</span>' : ''}
+              </div>
+              <h3>${escapeHTML(shop.shopName || 'Unnamed Shop')}</h3>
+              <div class="shop-category">${escapeHTML(shop.category || 'General Store')}</div>
+              <div class="shop-rating">
+                <i class="fas fa-star"></i>
+                <span>${shop.rating || '4.5'}</span>
+              </div>
+              <div class="shop-location">
+                <i class="fas fa-map-marker-alt"></i>
+                ${escapeHTML(shop.location || 'Location not set')}
+              </div>
+            </a>
+          `;
+        });
+        featuredShops.innerHTML = html;
+      } catch (error) {
+        console.error('Error loading shops:', error);
+        featuredShops.innerHTML = '<div class="empty-state"><i class="fas fa-exclamation-triangle"></i><p>Failed to load shops</p></div>';
+      }
+    }
+
+    // Load Popular Products
+    async function loadPopularProducts() {
+      try {
+        const productsRef = collection(db, 'products');
+        const q = query(productsRef, limit(5));
+        const snapshot = await getDocs(q);
+
+        if (snapshot.empty) {
+          popularProducts.innerHTML = '<div class="empty-state"><i class="fas fa-box"></i><p>No products yet</p></div>';
+          return;
+        }
+
+        let html = '';
+        snapshot.forEach(doc => {
+          const product = doc.data();
+          html += `
+            <a href="open-product.html?id=${doc.id}" class="product-card">
+              <div class="product-image">
+                <img src="${product.images?.[0] || product.image || 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e'}" alt="${product.name || 'Product'}">
+                ${product.discount ? '<span class="product-tag">-' + product.discount + '%</span>' : ''}
+              </div>
+              <h4>${escapeHTML(product.name || 'Unnamed Product')}</h4>
+              <div class="product-price">${formatPrice(product.price)}</div>
+              <div class="product-sold">${product.sold || 0} sold</div>
+            </a>
+          `;
+        });
+        popularProducts.innerHTML = html;
+      } catch (error) {
+        console.error('Error loading products:', error);
+      }
+    }
+
+    // Load Nearby Shops
+    async function loadNearbyShops() {
+      try {
+        const shopsRef = collection(db, 'shops');
+        const q = query(shopsRef, limit(4));
+        const snapshot = await getDocs(q);
+
+        if (snapshot.empty) {
+          nearbyShops.innerHTML = '<div class="empty-state"><i class="fas fa-map-marker-alt"></i><p>No nearby shops</p></div>';
+          return;
+        }
+
+        let html = '';
+        snapshot.forEach(doc => {
+          const shop = doc.data();
+          html += `
+            <a href="view-shop.html?id=${doc.id}" class="shop-card">
+              <div class="shop-image">
+                <img src="${shop.coverImage || 'https://images.unsplash.com/photo-1441986300917-64674bd600d8'}" alt="${shop.shopName}">
+              </div>
+              <h3>${escapeHTML(shop.shopName)}</h3>
+              <div class="shop-category">${escapeHTML(shop.category || 'General Store')}</div>
+              <div class="shop-rating">
+                <i class="fas fa-star"></i>
+                <span>${shop.rating || '4.5'}</span>
+                <span style="color: #666; margin-left: 0.3rem;">• 2 km</span>
+              </div>
+            </a>
+          `;
+        });
+        nearbyShops.innerHTML = html;
+      } catch (error) {
+        console.error('Error loading nearby shops:', error);
+      }
+    }
+
+    // Filter functionality
+    filterChips.forEach(chip => {
+      chip.addEventListener('click', () => {
+        filterChips.forEach(c => c.classList.remove('active'));
+        chip.classList.add('active');
+        const filter = chip.dataset.filter;
+        if (filter === 'all') {
+          loadFeaturedShops();
+        } else {
+          filterShopsByCategory(filter);
+        }
+      });
+    });
+
+    async function filterShopsByCategory(category) {
+      try {
+        const shopsRef = collection(db, 'shops');
+        const q = query(shopsRef, where('category', '==', category), limit(4));
+        const snapshot = await getDocs(q);
+        
+        if (snapshot.empty) {
+          featuredShops.innerHTML = '<div class="empty-state"><i class="fas fa-store"></i><p>No shops in this category</p></div>';
+          return;
+        }
+
+        let html = '';
+        snapshot.forEach(doc => {
+          const shop = doc.data();
+          html += `
+            <a href="view-shop.html?id=${doc.id}" class="shop-card">
+              <div class="shop-image">
+                <img src="${shop.coverImage || 'https://images.unsplash.com/photo-1441986300917-64674bd600d8'}" alt="${shop.shopName}">
+              </div>
+              <h3>${escapeHTML(shop.shopName)}</h3>
+              <div class="shop-category">${escapeHTML(shop.category)}</div>
+            </a>
+          `;
+        });
+        featuredShops.innerHTML = html;
+      } catch (error) {
+        console.error('Error filtering shops:', error);
+      }
+    }
+
+    // Search functionality
+    let searchTimeout;
+    searchInput.addEventListener('input', (e) => {
+      clearTimeout(searchTimeout);
+      searchTimeout = setTimeout(() => {
+        const term = e.target.value.toLowerCase();
+        if (term.length > 2) {
+          searchShops(term);
+        } else if (term.length === 0) {
+          loadFeaturedShops();
+        }
+      }, 300);
+    });
+
+    async function searchShops(term) {
+      try {
+        const shopsRef = collection(db, 'shops');
+        const snapshot = await getDocs(shopsRef);
+        
+        const filtered = [];
+        snapshot.forEach(doc => {
+          const shop = doc.data();
+          if (shop.shopName?.toLowerCase().includes(term) || 
+              shop.category?.toLowerCase().includes(term) ||
+              shop.location?.toLowerCase().includes(term)) {
+            filtered.push({ id: doc.id, ...shop });
+          }
+        });
+
+        if (filtered.length === 0) {
+          featuredShops.innerHTML = '<div class="empty-state"><i class="fas fa-search"></i><p>No shops found</p></div>';
+          return;
+        }
+
+        let html = '';
+        filtered.slice(0, 4).forEach(shop => {
+          html += `
+            <a href="view-shop.html?id=${shop.id}" class="shop-card">
+              <div class="shop-image">
+                <img src="${shop.coverImage || 'https://images.unsplash.com/photo-1441986300917-64674bd600d8'}" alt="${shop.shopName}">
+              </div>
+              <h3>${escapeHTML(shop.shopName)}</h3>
+              <div class="shop-category">${escapeHTML(shop.category || 'General Store')}</div>
+            </a>
+          `;
+        });
+        featuredShops.innerHTML = html;
+      } catch (error) {
+        console.error('Error searching shops:', error);
+      }
+    }
+
+    // Auth state observer
+    onAuthStateChanged(auth, renderAuthUI);
+
+    // Initial load
+    loadFeaturedShops();
+    loadPopularProducts();
+    loadNearbyShops();
+  </script>
+</body>
+</html>

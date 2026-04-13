@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  
+  <title>Tournaments - SewaLink</title>
+  <meta name="description" content="Join tournaments and win big prizes">
+  
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="theme-color" content="#f59e0b">
+  
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Inter', sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      min-height: 100vh;
+    }
+
+    .app-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem;
+      background: white;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+
+    .logo {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: #1a1a2e;
+      text-decoration: none;
+    }
+    .logo span {
+      color: #f59e0b;
+    }
+
+    .back-btn {
+      background: none;
+      border: none;
+      font-size: 1.5rem;
+      cursor: pointer;
+      color: #1a1a2e;
+    }
+
+    .container {
+      max-width: 800px;
+      margin: 2rem auto;
+      padding: 0 1rem;
+    }
+
+    .balance-card {
+      background: white;
+      border-radius: 20px;
+      padding: 1.5rem;
+      margin-bottom: 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    }
+
+    .balance-label {
+      color: #64748b;
+    }
+
+    .balance-amount {
+      font-size: 2rem;
+      font-weight: 700;
+      color: #f59e0b;
+    }
+
+    .tournament-tabs {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .tab-btn {
+      flex: 1;
+      padding: 1rem;
+      border: none;
+      border-radius: 10px;
+      background: rgba(255,255,255,0.2);
+      color: white;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .tab-btn.active,
+    .tab-btn:hover {
+      background: white;
+      color: #f59e0b;
+    }
+
+    .tournament-card {
+      background: white;
+      border-radius: 20px;
+      padding: 1.5rem;
+      margin-bottom: 1rem;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+      transition: all 0.3s;
+    }
+
+    .tournament-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+    }
+
+    .tournament-header {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .tournament-icon {
+      width: 60px;
+      height: 60px;
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 1.8rem;
+    }
+
+    .tournament-title h3 {
+      font-size: 1.2rem;
+      margin-bottom: 0.3rem;
+    }
+
+    .tournament-title p {
+      color: #64748b;
+      font-size: 0.9rem;
+    }
+
+    .tournament-details {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+      padding: 1rem 0;
+      border-top: 1px solid #f1f5f9;
+      border-bottom: 1px solid #f1f5f9;
+      margin: 1rem 0;
+    }
+
+    .detail-item {
+      text-align: center;
+    }
+
+    .detail-label {
+      font-size: 0.8rem;
+      color: #64748b;
+      margin-bottom: 0.3rem;
+    }
+
+    .detail-value {
+      font-weight: 700;
+      color: #f59e0b;
+    }
+
+    .progress-bar {
+      height: 8px;
+      background: #f1f5f9;
+      border-radius: 4px;
+      overflow: hidden;
+      margin: 1rem 0;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #f59e0b, #d97706);
+      border-radius: 4px;
+    }
+
+    .prize-pool {
+      text-align: center;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: #f59e0b;
+      margin: 1rem 0;
+    }
+
+    .join-btn {
+      width: 100%;
+      padding: 1rem;
+      background: #f59e0b;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .join-btn:hover {
+      background: #d97706;
+    }
+
+    .join-btn:disabled {
+      background: #cbd5e1;
+      cursor: not-allowed;
+    }
+
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: white;
+      display: flex;
+      justify-content: space-around;
+      padding: 1rem;
+      border-top: 1px solid #f1f5f9;
+    }
+
+    .nav-item {
+      text-decoration: none;
+      color: #64748b;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      font-size: 0.8rem;
+    }
+
+    .nav-item.active {
+      color: #f59e0b;
+    }
+
+    .nav-item i {
+      font-size: 1.2rem;
+      margin-bottom: 0.2rem;
+    }
+  </style>
+</head>
+<body>
+  <header class="app-header">
+    <button class="back-btn" onclick="history.back()"><i class="fas fa-arrow-left"></i></button>
+    <a href="index.html" class="logo">SEWA<span>Link</span></a>
+    <div style="width: 24px;"></div>
+  </header>
+
+  <div class="container">
+    <div class="balance-card">
+      <span class="balance-label">Your Balance</span>
+      <span class="balance-amount" id="userBalance">0</span>
+    </div>
+
+    <div class="tournament-tabs">
+      <button class="tab-btn active" onclick="filterTournaments('all')">All</button>
+      <button class="tab-btn" onclick="filterTournaments('upcoming')">Upcoming</button>
+      <button class="tab-btn" onclick="filterTournaments('live')">Live</button>
+      <button class="tab-btn" onclick="filterTournaments('completed')">Completed</button>
+    </div>
+
+    <div id="tournamentsContainer">
+      <!-- Tournaments will be loaded here -->
+    </div>
+  </div>
+
+  <nav class="bottom-nav">
+    <a href="index.html" class="nav-item"><i class="fas fa-home"></i><span>Home</span></a>
+    <a href="earn.html" class="nav-item active"><i class="fas fa-coins"></i><span>Earn</span></a>
+    <a href="profile.html" class="nav-item"><i class="fas fa-user"></i><span>Profile</span></a>
+  </nav>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+    import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+    import { getFirestore, doc, getDoc, updateDoc, increment, addDoc, collection, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyCVYHKeB4TXobILCAygM8JIVisKqUGiJ1s",
+      authDomain: "sewalink-ead02.firebaseapp.com",
+      projectId: "sewalink-ead02",
+      storageBucket: "sewalink-ead02.firebasestorage.app",
+      messagingSenderId: "682952754486",
+      appId: "1:682952754486:web:c0bba16496d78234aa1f97"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    let currentUser = null;
+    let userBalance = 0;
+
+    const userBalanceEl = document.getElementById('userBalance');
+    const tournamentsContainer = document.getElementById('tournamentsContainer');
+
+    const tournaments = [
+      {
+        id: 1,
+        title: 'Battle Royale Championship',
+        game: 'Coin Master',
+        entryFee: 50,
+        prizePool: 5000,
+        participants: 128,
+        maxParticipants: 256,
+        startTime: '2024-03-01T10:00:00',
+        status: 'upcoming',
+        description: 'Compete against the best players!'
+      },
+      {
+        id: 2,
+        title: 'Weekly Puzzle Challenge',
+        game: 'Treasure Hunt',
+        entryFee: 25,
+        prizePool: 2500,
+        participants: 64,
+        maxParticipants: 128,
+        startTime: '2024-02-28T15:00:00',
+        status: 'live',
+        description: 'Solve puzzles and win big!'
+      },
+      {
+        id: 3,
+        title: 'Speed Racing Tournament',
+        game: 'Speed Racer',
+        entryFee: 100,
+        prizePool: 10000,
+        participants: 32,
+        maxParticipants: 64,
+        startTime: '2024-02-27T20:00:00',
+        status: 'live',
+        description: 'Fastest racer wins!'
+      },
+      {
+        id: 4,
+        title: 'Word Masters Cup',
+        game: 'Word Puzzle',
+        entryFee: 15,
+        prizePool: 1500,
+        participants: 200,
+        maxParticipants: 256,
+        startTime: '2024-02-25T12:00:00',
+        status: 'completed',
+        description: 'Test your vocabulary!',
+        winner: 'JohnDoe'
+      },
+      {
+        id: 5,
+        title: 'Memory Masters',
+        game: 'Memory Match',
+        entryFee: 30,
+        prizePool: 3000,
+        participants: 96,
+        maxParticipants: 128,
+        startTime: '2024-03-02T14:00:00',
+        status: 'upcoming',
+        description: 'Best memory wins!'
+      },
+      {
+        id: 6,
+        title: 'Arcade Kings',
+        game: 'Coin Master',
+        entryFee: 75,
+        prizePool: 7500,
+        participants: 48,
+        maxParticipants: 64,
+        startTime: '2024-02-29T18:00:00',
+        status: 'upcoming',
+        description: 'Arcade gaming at its best!'
+      }
+    ];
+
+    onAuthStateChanged(auth, async (user) => {
+      if (user) {
+        currentUser = user;
+        await loadUserBalance();
+        renderTournaments(tournaments);
+      } else {
+        window.location.href = 'sign-in.html?redirect=tournament.html';
+      }
+    });
+
+    async function loadUserBalance() {
+      const userRef = doc(db, 'users', currentUser.uid);
+      const userSnap = await getDoc(userRef);
+      if (userSnap.exists()) {
+        userBalance = userSnap.data().coins || 0;
+        userBalanceEl.textContent = userBalance;
+      }
+    }
+
+    function renderTournaments(tournamentsToRender) {
+      tournamentsContainer.innerHTML = tournamentsToRender.map(tournament => {
+        const progress = (tournament.participants / tournament.maxParticipants) * 100;
+        const startDate = new Date(tournament.startTime);
+        const now = new Date();
+        const timeDiff = startDate - now;
+        const daysLeft = Math.ceil(timeDiff / (1000 * 60 * 60 * 24));
+        
+        let statusBadge = '';
+        if (tournament.status === 'live') {
+          statusBadge = '<span style="color: #22c55e; font-weight: 600;">🔴 LIVE</span>';
+        } else if (tournament.status === 'completed') {
+          statusBadge = '<span style="color: #64748b;">✅ Completed</span>';
+        } else {
+          statusBadge = `<span>⏰ Starts in ${daysLeft} days</span>`;
+        }
+
+        const canJoin = tournament.status === 'upcoming' && userBalance >= tournament.entryFee;
+
+        return `
+          <div class="tournament-card">
+            <div class="tournament-header">
+              <div class="tournament-icon">
+                <i class="fas fa-trophy"></i>
+              </div>
+              <div class="tournament-title">
+                <h3>${tournament.title}</h3>
+                <p>${tournament.game} • ${statusBadge}</p>
+              </div>
+            </div>
+            
+            <p style="color: #64748b; margin-bottom: 1rem;">${tournament.description}</p>
+            
+            <div class="tournament-details">
+              <div class="detail-item">
+                <div class="detail-label">Entry Fee</div>
+                <div class="detail-value">${tournament.entryFee} coins</div>
+              </div>
+              <div class="detail-item">
+                <div class="detail-label">Prize Pool</div>
+                <div class="detail-value">${tournament.prizePool} coins</div>
+              </div>
+              <div class="detail-item">
+                <div class="detail-label">Players</div>
+                <div class="detail-value">${tournament.participants}/${tournament.maxParticipants}</div>
+              </div>
+            </div>
+            
+            <div class="progress-bar">
+              <div class="progress-fill" style="width: ${progress}%"></div>
+            </div>
+            
+            ${tournament.status === 'completed' ? `
+              <div class="prize-pool">
+                🏆 Winner: ${tournament.winner}
+              </div>
+            ` : `
+              <button class="join-btn" onclick="joinTournament(${tournament.id})" ${!canJoin ? 'disabled' : ''}>
+                ${canJoin ? 'Join Tournament' : 'Cannot Join'}
+              </button>
+            `}
+          </div>
+        `;
+      }).join('');
+    }
+
+    window.joinTournament = async function(tournamentId) {
+      const tournament = tournaments.find(t => t.id === tournamentId);
+      
+      if (userBalance < tournament.entryFee) {
+        alert('Insufficient balance!');
+        return;
+      }
+
+      if (!confirm(`Join ${tournament.title} for ${tournament.entryFee} coins?`)) {
+        return;
+      }
+
+      try {
+        const userRef = doc(db, 'users', currentUser.uid);
+        await updateDoc(userRef, {
+          coins: increment(-tournament.entryFee)
+        });
+
+        await addDoc(collection(db, 'tournamentParticipants'), {
+          tournamentId: tournamentId,
+          userId: currentUser.uid,
+          joinedAt: serverTimestamp()
+        });
+
+        alert(`Successfully joined ${tournament.title}! Good luck! 🍀`);
+        await loadUserBalance();
+        renderTournaments(tournaments);
+        
+      } catch (error) {
+        console.error('Error joining tournament:', error);
+        alert('Failed to join tournament');
+      }
+    };
+
+    window.filterTournaments = function(filter) {
+      document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+      event.target.classList.add('active');
+      
+      if (filter === 'all') {
+        renderTournaments(tournaments);
+      } else {
+        const filtered = tournaments.filter(t => t.status === filter);
+        renderTournaments(filtered);
+      }
+    };
+  </script>
+</body>
+</html>

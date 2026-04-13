@@ -1,0 +1,1615 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  
+  <title>SEWALINK – Hire Freelancers, Find Work</title>
+  <meta name="description" content="Connect with skilled freelancers for your projects. Post jobs, hire experts, and get work done securely.">
+  
+  <!-- PWA / App-like settings -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="theme-color" content="#0f172a">
+  <meta name="google-adsense-account" content="ca-pub-4613290012533303">
+  <!-- Social & Google Preview -->
+<meta property="og:title" content="Sewalink – Hire Freelancers in Nepal">
+<meta property="og:description" content="Find online work, hire freelancers, and post jobs on Sewalink – a Nepali freelancing platform by Bishal Shrestha.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://bishalshrestha17.com.np">
+<meta property="og:image" content="https://bishalshrestha17.com.np/logo.png">
+  
+  <link rel="icon" type="image/png" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='45' fill='%230f172a'/%3E%3Cpath d='M30 40 L70 40 L70 60 L30 60 Z' fill='white'/%3E%3Ccircle cx='40' cy='50' r='5' fill='%230f172a'/%3E%3Ccircle cx='60' cy='50' r='5' fill='%230f172a'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <style>
+   /* ========== SEWALINK PROFESSIONAL DESIGN SYSTEM ==========
+   Author: SEWALINK Team
+   Description: Production-ready CSS for freelancing platform
+   Version: 1.0.0
+   ======================================================== */
+
+/* ---------- CSS Reset & Base ---------- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  min-height: 100vh;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* Subtle background pattern overlay */
+body::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" opacity="0.05"><path d="M10 10 L90 10 L90 90 L10 90 Z" fill="none" stroke="white" stroke-width="2"/><circle cx="50" cy="50" r="40" fill="none" stroke="white" stroke-width="2"/></svg>');
+  background-size: 50px 50px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ---------- Main App Wrapper ---------- */
+.app-wrapper {
+  position: relative;
+  z-index: 10;
+  min-height: 100vh;
+  padding: 1rem;
+  padding-bottom: 80px; /* Space for bottom navigation */
+}
+
+/* ---------- Top Header ---------- */
+.app-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.8rem 1rem;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-radius: 100px;
+  margin-bottom: 1.5rem;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  position: relative;
+  z-index: 100;
+}
+
+.logo {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: #1a1a2e;
+  text-decoration: none;
+  letter-spacing: -0.5px;
+}
+
+.logo span {
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.icon-btn {
+  background: rgba(102, 126, 234, 0.1);
+  border: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #667eea;
+  font-size: 1.2rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative;
+  text-decoration: none;
+}
+
+.icon-btn:hover {
+  background: #667eea;
+  color: white;
+  transform: scale(1.1);
+}
+
+/* ---------- Profile Section ---------- */
+.profile-container {
+  position: relative;
+  display: inline-block;
+}
+
+.profile-avatar {
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  cursor: pointer;
+  border: 3px solid white;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.profile-avatar:hover {
+  transform: scale(1.05);
+}
+
+/* Profile Dropdown Menu */
+.dropdown-menu {
+  position: absolute;
+  top: 55px;
+  right: 0;
+  background: white;
+  border-radius: 20px;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+  width: 280px;
+  padding: 0.75rem;
+  display: none;
+  z-index: 1000;
+  border: 1px solid rgba(0,0,0,0.05);
+}
+
+.dropdown-menu.show {
+  display: block;
+  animation: slideDown 0.3s ease;
+}
+
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.user-info {
+  padding: 1rem;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.user-name {
+  font-weight: 700;
+  color: #1a1a2e;
+  font-size: 1rem;
+}
+
+.user-email {
+  font-size: 0.8rem;
+  color: #666;
+  margin-top: 0.2rem;
+}
+
+.dropdown-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  text-decoration: none;
+  color: #4a4a4a;
+  font-size: 0.9rem;
+  border-radius: 12px;
+  transition: all 0.2s ease;
+}
+
+.dropdown-item:hover {
+  background: linear-gradient(135deg, #667eea10, #764ba210);
+  color: #667eea;
+  transform: translateX(5px);
+}
+
+.logout-btn {
+  width: 100%;
+  background: none;
+  border: none;
+  text-align: left;
+  padding: 0.75rem 1rem;
+  color: #ff6b6b;
+  border-top: 1px solid #f0f0f0;
+  margin-top: 0.25rem;
+  border-radius: 12px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.9rem;
+  transition: all 0.2s ease;
+}
+
+.logout-btn:hover {
+  background: #ff6b6b10;
+  transform: translateX(5px);
+}
+
+/* ---------- Bottom Navigation ---------- */
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  padding: 0.7rem 1rem;
+  padding-bottom: calc(0.7rem + env(safe-area-inset-bottom));
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.1);
+  z-index: 1000;
+}
+
+.nav-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-decoration: none;
+  color: #4a4a4a;
+  font-size: 0.7rem;
+  gap: 0.2rem;
+  padding: 0.3rem 0.5rem;
+  border-radius: 12px;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.nav-item i {
+  font-size: 1.3rem;
+  transition: all 0.3s ease;
+}
+
+.nav-item:hover {
+  color: #667eea;
+  transform: translateY(-3px);
+}
+
+.nav-item.active {
+  color: #667eea;
+}
+
+.nav-item.active i {
+  transform: scale(1.1);
+}
+
+.nav-item span {
+  font-size: 0.65rem;
+  font-weight: 500;
+}
+
+/* Notification Badge */
+.notification-badge {
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  background: #ff6b6b;
+  color: white;
+  font-size: 0.6rem;
+  font-weight: 600;
+  min-width: 18px;
+  height: 18px;
+  border-radius: 9px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 4px;
+  border: 2px solid white;
+  box-shadow: 0 2px 5px rgba(255,107,107,0.3);
+}
+
+/* ---------- Main Container ---------- */
+.container {
+  max-width: 600px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 10;
+}
+
+/* ---------- Search Section ---------- */
+.search-section {
+  margin-bottom: 1.5rem;
+}
+
+.search-label {
+  font-size: 0.9rem;
+  color: rgba(255,255,255,0.9);
+  margin-bottom: 0.5rem;
+  display: block;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+}
+
+.search-box {
+  display: flex;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 60px;
+  padding: 0.8rem 1.2rem;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+.search-box i {
+  color: #667eea;
+  margin-right: 0.8rem;
+  font-size: 1.1rem;
+}
+
+.search-box input {
+  width: 100%;
+  border: none;
+  background: transparent;
+  font-size: 1rem;
+  color: #1a1a2e;
+}
+
+.search-box input::placeholder {
+  color: #999;
+}
+
+.search-box input:focus {
+  outline: none;
+}
+
+/* ---------- Section Indicators ---------- */
+.job-indicator,
+.post-indicator {
+  color: white;
+  padding: 0.6rem 2rem;
+  border-radius: 40px;
+  display: inline-block;
+  font-weight: 700;
+  font-size: 1rem;
+  margin-bottom: 1rem;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.job-indicator {
+  background: linear-gradient(135deg, #f6b93b, #e58e26);
+  box-shadow: 0 10px 20px rgba(229, 142, 38, 0.3);
+}
+
+.post-indicator {
+  background: linear-gradient(135deg, #a55eea, #8854d0);
+  box-shadow: 0 10px 20px rgba(136, 84, 208, 0.3);
+}
+
+/* ---------- Welcome Banner ---------- */
+.welcome-banner {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  padding: 2rem;
+  border-radius: 30px;
+  margin-bottom: 1.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.welcome-banner.search-active {
+  display: none;
+}
+
+/* Animated background gradient */
+.welcome-banner::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  right: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(102,126,234,0.1) 0%, transparent 70%);
+  animation: rotate 20s linear infinite;
+}
+
+@keyframes rotate {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.welcome-banner h1 {
+  font-size: 1.8rem;
+  font-weight: 800;
+  color: #1a1a2e;
+  margin-bottom: 0.3rem;
+  position: relative;
+}
+
+.welcome-banner p {
+  font-size: 1rem;
+  color: #4a4a4a;
+  margin-bottom: 1rem;
+  position: relative;
+}
+
+.earn-link {
+  background: linear-gradient(135deg, #f6b93b, #e58e26);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  text-decoration: none;
+  font-weight: 700;
+  display: inline-block;
+  margin-bottom: 1.5rem;
+  font-size: 1.1rem;
+  position: relative;
+  transition: transform 0.3s ease;
+}
+
+.earn-link:hover {
+  transform: translateX(5px);
+}
+
+.banner-buttons {
+  display: flex;
+  gap: 1rem;
+  position: relative;
+}
+
+.btn-white {
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  color: white;
+  padding: 0.7rem 1.5rem;
+  border-radius: 40px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  box-shadow: 0 10px 20px rgba(102,126,234,0.3);
+}
+
+.btn-white:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 15px 30px rgba(102,126,234,0.4);
+}
+
+.btn-outline-white {
+  background: rgba(255,255,255,0.1);
+  color: #1a1a2e;
+  border: 2px solid #667eea;
+  padding: 0.7rem 1.5rem;
+  border-radius: 40px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.btn-outline-white:hover {
+  background: #667eea;
+  color: white;
+  transform: translateY(-3px);
+}
+
+/* ---------- Section Headers ---------- */
+.section-header {
+  margin-bottom: 1rem;
+}
+
+.section-header h2 {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: white;
+  text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+/* ---------- Freelancer Cards ---------- */
+.freelancer-grid {
+  display: grid;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.freelancer-card {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 20px;
+  padding: 1.2rem;
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Shine effect on hover */
+.freelancer-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+  transition: left 0.5s ease;
+}
+
+.freelancer-card:hover {
+  transform: translateY(-5px) scale(1.02);
+  box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+}
+
+.freelancer-card:hover::before {
+  left: 100%;
+}
+
+.freelancer-rank {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: linear-gradient(135deg, #f6b93b, #e58e26);
+  color: white;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 0.9rem;
+  box-shadow: 0 5px 10px rgba(229, 142, 38, 0.3);
+}
+
+.freelancer-avatar {
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 4px solid white;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+}
+
+.freelancer-info {
+  flex: 1;
+}
+
+.freelancer-info h3 {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #1a1a2e;
+  margin-bottom: 0.3rem;
+}
+
+.freelancer-email {
+  font-size: 0.8rem;
+  color: #666;
+  margin-bottom: 0.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.freelancer-email i {
+  color: #667eea;
+  font-size: 0.7rem;
+}
+
+.freelancer-badge {
+  display: inline-block;
+  background: linear-gradient(135deg, #667eea20, #764ba220);
+  color: #667eea;
+  padding: 0.2rem 1rem;
+  border-radius: 30px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+
+.freelancer-stats {
+  display: flex;
+  gap: 1.2rem;
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+}
+
+.stat-value {
+  font-weight: 700;
+  color: #1a1a2e;
+  font-size: 1rem;
+}
+
+.stat-label {
+  color: #666;
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* ---------- Job Cards ---------- */
+.job-card {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 20px;
+  padding: 1.5rem;
+  margin-bottom: 1rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Glow effect */
+.job-card::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  right: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(102,126,234,0.05) 0%, transparent 70%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.job-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+}
+
+.job-card:hover::before {
+  opacity: 1;
+}
+
+.job-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.8rem;
+}
+
+.job-poster {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: #1a1a2e;
+  font-weight: 500;
+}
+
+.job-poster i {
+  color: #667eea;
+}
+
+.job-time {
+  color: #666;
+  font-size: 0.8rem;
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.job-featured {
+  background: linear-gradient(135deg, #f6b93b, #e58e26);
+  color: white;
+  padding: 0.2rem 1rem;
+  border-radius: 30px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  display: inline-block;
+  margin-bottom: 0.8rem;
+  box-shadow: 0 5px 10px rgba(229,142,38,0.2);
+}
+
+.job-title {
+  font-size: 1.2rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+  color: #1a1a2e;
+}
+
+.job-description {
+  font-size: 0.9rem;
+  color: #4a4a4a;
+  margin-bottom: 1rem;
+  line-height: 1.6;
+}
+
+.job-details {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1.2rem;
+}
+
+.job-detail-item {
+  background: rgba(102,126,234,0.1);
+  padding: 0.4rem 1rem;
+  border-radius: 30px;
+  font-size: 0.75rem;
+  color: #667eea;
+  font-weight: 500;
+}
+
+.job-apply {
+  display: inline-block;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  color: white;
+  padding: 0.6rem 2rem;
+  border-radius: 40px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  box-shadow: 0 10px 20px rgba(102,126,234,0.3);
+}
+
+.job-apply:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 15px 30px rgba(102,126,234,0.4);
+}
+
+/* ---------- Loading Skeletons ---------- */
+.skeleton-card {
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(10px);
+  border-radius: 20px;
+  padding: 1.2rem;
+  margin-bottom: 1rem;
+}
+
+.skeleton-line {
+  height: 16px;
+  background: linear-gradient(90deg, #e0e0e0 25%, #f0f0f0 50%, #e0e0e0 75%);
+  background-size: 200% 100%;
+  border-radius: 8px;
+  margin-bottom: 10px;
+  animation: shimmer 1.5s infinite;
+}
+
+.skeleton-avatar {
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  background: linear-gradient(90deg, #e0e0e0 25%, #f0f0f0 50%, #e0e0e0 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+@keyframes shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* ---------- Empty States ---------- */
+.empty-state {
+  text-align: center;
+  padding: 3rem;
+  background: rgba(255,255,255,0.9);
+  backdrop-filter: blur(10px);
+  border-radius: 30px;
+  color: #666;
+}
+
+.empty-state i {
+  font-size: 3rem;
+  color: #667eea;
+  margin-bottom: 1rem;
+}
+
+/* ---------- Search Results Title ---------- */
+.search-results-title {
+  color: white;
+  font-size: 1.2rem;
+  font-weight: 600;
+  margin-bottom: 1rem;
+  display: none;
+}
+
+.search-results-title.show {
+  display: block;
+}
+
+/* ---------- Bottom Padding (for scroll) ---------- */
+.bottom-padding {
+  height: 80px;
+}
+
+/* ---------- Desktop Enhancements ---------- */
+@media (min-width: 768px) {
+  .bottom-nav {
+    max-width: 400px;
+    left: 50%;
+    transform: translateX(-50%);
+    border-radius: 40px 40px 0 0;
+  }
+}
+    /* ===============================
+   SEO INTRO – FINAL VERSION
+   Clean • Premium • Animated
+   =============================== */
+
+.seo-intro {
+  max-width: 1100px;
+  margin: 24px auto 14px;
+  padding: 18px 28px;
+
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.96),
+    rgba(246, 248, 255, 0.92)
+  );
+
+  border-radius: 18px;
+
+  box-shadow:
+    0 12px 32px rgba(0, 0, 0, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.6);
+
+  backdrop-filter: blur(6px);
+
+  /* Animation start state */
+  opacity: 0;
+  transform: translateY(22px);
+  animation: seoFadeUp 0.9s ease-out forwards;
+}
+
+/* Title */
+.seo-intro h1 {
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: #1a1a2e;
+  margin-bottom: 8px;
+  letter-spacing: -0.3px;
+}
+
+/* Accent underline */
+.seo-intro h1::after {
+  content: "";
+  display: block;
+  width: 46px;
+  height: 3px;
+  margin-top: 6px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, #5f6cff, #9b8cff);
+}
+
+/* Paragraph */
+.seo-intro p {
+  font-size: 0.95rem;
+  line-height: 1.65;
+  color: #444;
+  margin: 0;
+}
+
+/* Hover polish */
+.seo-intro:hover {
+  box-shadow:
+    0 16px 38px rgba(0, 0, 0, 0.12),
+    0 0 0 1px rgba(120, 130, 255, 0.25);
+}
+
+/* Animation keyframes */
+@keyframes seoFadeUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Mobile optimization */
+@media (max-width: 768px) {
+  .seo-intro {
+    margin: 16px 12px 10px;
+    padding: 14px 18px;
+    border-radius: 14px;
+  }
+
+  .seo-intro h1 {
+    font-size: 1.1rem;
+  }
+
+  .seo-intro p {
+    font-size: 0.88rem;
+  }
+}
+  </style>
+</head>
+<body>
+  <div class="app-wrapper">
+    <!-- Top Header -->
+    <header class="app-header">
+      <a href="index.html" class="logo">SEWA<span>Link</span></a>
+      <div class="header-actions">
+        <a href="services.html" class="icon-btn">
+          <i class="fas fa-cogs"></i>
+        </a>
+        <a href="settings.html" class="icon-btn">
+          <i class="fas fa-cog"></i>
+        </a>
+        <div id="authUI"></div>
+      </div>
+    </header>
+
+    <!-- Main Container -->
+    <div class="container">
+      <!-- Search Section -->
+      <div class="search-section">
+        <div class="search-label">🔍 search freelancer</div>
+        <div class="search-box">
+          <i class="fas fa-search"></i>
+          <input type="text" id="searchInput" placeholder="Search by name, skills, location...">
+        </div>
+      </div>
+
+      <!-- JOB Indicator -->
+      <div class="job-indicator">💼 JOB</div>
+<section class="seo-intro">
+  <h1>Sewalink – Nepali Freelancing & Online Working Platform</h1>
+  <p>
+    Sewalink is a Nepali freelancing platform created by Bishal Shrestha.
+    Find online work, post jobs, hire freelancers, and connect with clients
+    across Nepal. A Nepal-based alternative to Upwork.
+  </p>
+</section>
+     <div class="welcome-banner" id="welcomeBanner">
+  <h1 id="welcomeMessage">Welcome to SEWALINK!</h1>
+  <p>Find the perfect freelancer for your project.</p>
+  <a href="games.html" class="earn-link">✨ Earn from here. →</a>
+  <div class="banner-buttons">
+    <a href="post-job.html" class="btn-white">📋 Post a Job</a>
+    <a href="freelancers.html" class="btn-outline-white">👥 Find freelancers</a>
+  </div>
+</div>
+
+      <!-- POST Indicator -->
+      <div class="post-indicator">📬 POST</div>
+
+      <!-- Search Results Title -->
+      <div class="search-results-title" id="searchResultsTitle">
+        🔍 Search Results
+      </div>
+
+      <!-- Search available Job -->
+      <div class="section-header" id="jobsHeader">
+        <h2>🔎 Search available Job by name, price</h2>
+      </div>
+
+      <!-- Jobs Container -->
+      <div id="jobsContainer"></div>
+
+      <!-- Top freelancer -->
+      <div class="section-header" id="freelancersHeader">
+        <h2>🏆 Top 3 Freelancers by Earnings</h2>
+      </div>
+
+      <!-- Freelancers Container -->
+      <div id="freelancersContainer" class="freelancer-grid"></div>
+    </div>
+
+    <!-- Bottom Padding -->
+    <div class="bottom-padding"></div>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav">
+      <a href="index.html" class="nav-item active">
+        <i class="fas fa-home"></i>
+        <span>Home</span>
+      </a>
+      <a href="jobs.html" class="nav-item">
+        <i class="fas fa-briefcase"></i>
+        <span>Jobs</span>
+      </a>
+      <a href="messages.html" class="nav-item">
+        <i class="fas fa-comment"></i>
+        <span>Chat</span>
+        <span id="messagesNavBadge" class="notification-badge" style="display: none;">0</span>
+      </a>
+      <a href="notification.html" class="nav-item">
+        <i class="fas fa-bell"></i>
+        <span>Alerts</span>
+        <span id="notificationsNavBadge" class="notification-badge" style="display: none;">0</span>
+      </a>
+      <a href="profile.html" class="nav-item">
+        <i class="fas fa-user"></i>
+        <span>Profile</span>
+      </a>
+    </nav>
+  </div>
+
+  <script type="module">
+    // ========== FIREBASE CONFIGURATION ==========
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+    import { 
+      getAuth, 
+      onAuthStateChanged, 
+      signOut 
+    } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+    import {
+      getFirestore,
+      collection,
+      query,
+      where,
+      orderBy,
+      limit,
+      getDocs,
+      getDoc,
+      doc,
+      setDoc,
+      onSnapshot,
+      serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyCVYHKeB4TXobILCAygM8JIVisKqUGiJ1s",
+      authDomain: "sewalink-ead02.firebaseapp.com",
+      projectId: "sewalink-ead02",
+      storageBucket: "sewalink-ead02.firebasestorage.app",
+      messagingSenderId: "682952754486",
+      appId: "1:682952754486:web:c0bba16496d78234aa1f97"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    // ========== DOM ELEMENTS ==========
+    const authUI = document.getElementById('authUI');
+    const welcomeMessage = document.getElementById('welcomeMessage');
+    const welcomeBanner = document.getElementById('welcomeBanner');
+    const freelancersContainer = document.getElementById('freelancersContainer');
+    const jobsContainer = document.getElementById('jobsContainer');
+    const searchInput = document.getElementById('searchInput');
+    const messagesNavBadge = document.getElementById('messagesNavBadge');
+    const notificationsNavBadge = document.getElementById('notificationsNavBadge');
+    const searchResultsTitle = document.getElementById('searchResultsTitle');
+    const jobsHeader = document.getElementById('jobsHeader');
+    const freelancersHeader = document.getElementById('freelancersHeader');
+
+    // ========== STATE ==========
+    let currentUser = null;
+    let allJobs = [];
+
+    // ========== HELPER FUNCTIONS ==========
+    function formatNPR(amount) {
+      if (!amount && amount !== 0) return 'रु 0';
+      return `रु ${Number(amount).toLocaleString('en-IN')}`;
+    }
+
+    function escapeHTML(str) {
+      if (!str) return '';
+      return str.replace(/[&<>]/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;' })[c]);
+    }
+
+    function formatTimeAgo(date) {
+      if (!date) return 'Just now';
+      try {
+        const seconds = Math.floor((new Date() - date) / 1000);
+        if (seconds < 60) return 'Just now';
+        const minutes = Math.floor(seconds / 60);
+        if (minutes < 60) return `${minutes}m ago`;
+        const hours = Math.floor(minutes / 60);
+        if (hours < 24) return `${hours}h ago`;
+        const days = Math.floor(hours / 24);
+        return days === 1 ? '1d ago' : `${days}d ago`;
+      } catch {
+        return 'Just now';
+      }
+    }
+
+    function debounce(fn, ms) {
+      let t;
+      return function() { clearTimeout(t); t = setTimeout(() => fn(), ms); };
+    }
+
+    // ========== AUTH UI ==========
+    async function renderAuthUI(user) {
+      if (user) {
+        currentUser = user;
+        try {
+          const userRef = doc(db, 'users', user.uid);
+          const userSnap = await getDoc(userRef);
+          
+          if (!userSnap.exists()) {
+            await setDoc(userRef, {
+              uid: user.uid,
+              displayName: user.displayName || 'User',
+              email: user.email || '',
+              photoURL: user.photoURL || '',
+              role: 'freelancer',
+              createdAt: serverTimestamp()
+            });
+          }
+
+          if (user.displayName) {
+            welcomeMessage.textContent = `Welcome back, ${user.displayName.split(' ')[0]}!`;
+          } else {
+            const userData = userSnap.data();
+            if (userData?.displayName) {
+              welcomeMessage.textContent = `Welcome back, ${userData.displayName.split(' ')[0]}!`;
+            }
+          }
+
+          authUI.innerHTML = `
+            <div class="profile-container">
+              <img src="${user.photoURL || 'https://ui-avatars.com/api/?name=' + encodeURIComponent(user.displayName || 'User') + '&background=667eea&color=fff&size=45'}" class="profile-avatar" id="avatarTrigger">
+              <div class="dropdown-menu" id="dropdownMenu">
+                <div class="user-info">
+                  <div class="user-name">${escapeHTML(user.displayName || 'User')}</div>
+                  <div class="user-email">${escapeHTML(user.email || '')}</div>
+                </div>
+                <a href="profile.html" class="dropdown-item"><i class="fas fa-user"></i> Profile</a>
+                <a href="dashboard.html" class="dropdown-item"><i class="fas fa-chart-pie"></i> Dashboard</a>
+                <a href="favorites.html" class="dropdown-item"><i class="fas fa-heart"></i> Favorites</a>
+                <a href="services.html" class="dropdown-item"><i class="fas fa-cogs"></i> Services</a>
+                <a href="settings.html" class="dropdown-item"><i class="fas fa-cog"></i> Settings</a>
+                <button class="logout-btn" id="logoutBtn"><i class="fas fa-sign-out-alt"></i> Logout</button>
+              </div>
+            </div>
+          `;
+
+          const avatar = document.getElementById('avatarTrigger');
+          const dropdown = document.getElementById('dropdownMenu');
+          
+          avatar?.addEventListener('click', (e) => {
+            e.stopPropagation();
+            dropdown?.classList.toggle('show');
+          });
+
+          document.addEventListener('click', (e) => {
+            if (!avatar?.contains(e.target) && !dropdown?.contains(e.target)) {
+              dropdown?.classList.remove('show');
+            }
+          });
+
+          document.getElementById('logoutBtn')?.addEventListener('click', async () => {
+            await signOut(auth);
+            window.location.reload();
+          });
+
+          setupMessagesListener(user.uid);
+
+        } catch (error) {
+          console.error('Auth error:', error);
+        }
+      } else {
+        welcomeMessage.textContent = 'Welcome to SEWALINK!';
+        authUI.innerHTML = `
+          <div class="profile-container">
+            <img src="https://ui-avatars.com/api/?name=Guest&background=667eea&color=fff&size=45" class="profile-avatar" id="avatarTrigger">
+            <div class="dropdown-menu" id="dropdownMenu">
+              <div class="user-info">
+                <div class="user-name">Guest</div>
+                <div class="user-email">Please sign in</div>
+              </div>
+              <a href="sign-in.html" class="dropdown-item"><i class="fas fa-sign-in-alt"></i> Sign In</a>
+              <a href="sign-up.html" class="dropdown-item"><i class="fas fa-user-plus"></i> Sign Up</a>
+            </div>
+          </div>
+        `;
+
+        const avatar = document.getElementById('avatarTrigger');
+        const dropdown = document.getElementById('dropdownMenu');
+        
+        avatar?.addEventListener('click', (e) => {
+          e.stopPropagation();
+          dropdown?.classList.toggle('show');
+        });
+
+        document.addEventListener('click', (e) => {
+          if (!avatar?.contains(e.target) && !dropdown?.contains(e.target)) {
+            dropdown?.classList.remove('show');
+          }
+        });
+      }
+    }
+
+    // ========== MESSAGES BADGE ==========
+    function setupMessagesListener(userId) {
+      const q = query(
+        collection(db, 'chats'),
+        where('participants', 'array-contains', userId)
+      );
+
+      onSnapshot(q, async (snapshot) => {
+        let unreadCount = 0;
+        
+        for (const doc of snapshot.docs) {
+          const messagesRef = collection(db, 'chats', doc.id, 'messages');
+          const messagesQuery = query(
+            messagesRef,
+            where('senderId', '!=', userId),
+            where('read', '==', false)
+          );
+          const messagesSnap = await getDocs(messagesQuery);
+          unreadCount += messagesSnap.size;
+        }
+        
+        if (messagesNavBadge) {
+          if (unreadCount > 0) {
+            messagesNavBadge.textContent = unreadCount > 9 ? '9+' : unreadCount;
+            messagesNavBadge.style.display = 'flex';
+          } else {
+            messagesNavBadge.style.display = 'none';
+          }
+        }
+      });
+
+      const notifQuery = query(
+        collection(db, 'notifications'),
+        where('userId', '==', userId),
+        where('read', '==', false)
+      );
+      
+      onSnapshot(notifQuery, (snapshot) => {
+        const count = snapshot.size;
+        if (notificationsNavBadge) {
+          if (count > 0) {
+            notificationsNavBadge.textContent = count > 9 ? '9+' : count;
+            notificationsNavBadge.style.display = 'flex';
+          } else {
+            notificationsNavBadge.style.display = 'none';
+          }
+        }
+      });
+    }
+
+    // ========== LOAD TOP 3 FREELANCERS ==========
+    async function loadTopFreelancers() {
+      try {
+        freelancersContainer.innerHTML = `
+          <div class="skeleton-card">
+            <div style="display: flex; gap: 1rem;">
+              <div class="skeleton-avatar"></div>
+              <div style="flex: 1;">
+                <div class="skeleton-line" style="width: 60%;"></div>
+                <div class="skeleton-line" style="width: 40%;"></div>
+                <div class="skeleton-line" style="width: 80%;"></div>
+              </div>
+            </div>
+          </div>
+          <div class="skeleton-card">
+            <div style="display: flex; gap: 1rem;">
+              <div class="skeleton-avatar"></div>
+              <div style="flex: 1;">
+                <div class="skeleton-line" style="width: 60%;"></div>
+                <div class="skeleton-line" style="width: 40%;"></div>
+                <div class="skeleton-line" style="width: 80%;"></div>
+              </div>
+            </div>
+          </div>
+          <div class="skeleton-card">
+            <div style="display: flex; gap: 1rem;">
+              <div class="skeleton-avatar"></div>
+              <div style="flex: 1;">
+                <div class="skeleton-line" style="width: 60%;"></div>
+                <div class="skeleton-line" style="width: 40%;"></div>
+                <div class="skeleton-line" style="width: 80%;"></div>
+              </div>
+            </div>
+          </div>
+        `;
+
+        const usersRef = collection(db, 'users');
+        const q = query(
+          usersRef,
+          where('role', 'in', ['freelancer', 'both'])
+        );
+        const snapshot = await getDocs(q);
+        
+        if (snapshot.empty) {
+          freelancersContainer.innerHTML = '<div class="empty-state"><i class="fas fa-user"></i><p>No freelancers yet</p></div>';
+          return;
+        }
+
+        const freelancersWithEarnings = [];
+        
+        for (const doc of snapshot.docs) {
+          const freelancer = doc.data();
+          
+          let completedJobs = 0;
+          let totalEarned = 0;
+          
+          try {
+            const jobsRef = collection(db, 'jobs');
+            const completedQuery = query(
+              jobsRef,
+              where('acceptedBy', '==', doc.id),
+              where('status', '==', 'completed')
+            );
+            const completedSnap = await getDocs(completedQuery);
+            completedJobs = completedSnap.size;
+            
+            completedSnap.forEach(jobDoc => {
+              totalEarned += jobDoc.data().budget || 0;
+            });
+          } catch (e) {}
+          
+          freelancersWithEarnings.push({
+            id: doc.id,
+            ...freelancer,
+            completedJobs,
+            totalEarned
+          });
+        }
+
+        const topFreelancers = freelancersWithEarnings
+          .sort((a, b) => b.totalEarned - a.totalEarned)
+          .slice(0, 3);
+
+        if (topFreelancers.length === 0) {
+          freelancersContainer.innerHTML = '<div class="empty-state"><i class="fas fa-trophy"></i><p>No top freelancers yet</p></div>';
+          return;
+        }
+
+        let html = '';
+        topFreelancers.forEach((freelancer, index) => {
+          const rankEmoji = index === 0 ? '🥇' : index === 1 ? '🥈' : '🥉';
+          
+          html += `
+            <div class="freelancer-card" onclick="window.location.href='viewer.html?id=${freelancer.id}'">
+              <div class="freelancer-rank">${rankEmoji}</div>
+              <img src="${freelancer.photoURL || 'https://ui-avatars.com/api/?name=' + encodeURIComponent(freelancer.displayName || 'User') + '&background=667eea&color=fff&size=70'}" class="freelancer-avatar">
+              <div class="freelancer-info">
+                <h3>${escapeHTML(freelancer.displayName || 'User')}</h3>
+                <div class="freelancer-email">
+                  <i class="fas fa-envelope"></i>
+                  ${escapeHTML(freelancer.email || '')}
+                </div>
+                <div class="freelancer-badge">🏅 Top ${index + 1} Freelancer</div>
+                <div class="freelancer-stats">
+                  <div class="stat">
+                    <span class="stat-value">${freelancer.completedJobs}</span>
+                    <span class="stat-label">Completed</span>
+                  </div>
+                  <div class="stat">
+                    <span class="stat-value">${formatNPR(freelancer.totalEarned)}</span>
+                    <span class="stat-label">Earned</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          `;
+        });
+        
+        freelancersContainer.innerHTML = html;
+      } catch (error) {
+        console.error('Error loading freelancers:', error);
+        freelancersContainer.innerHTML = '<div class="empty-state"><i class="fas fa-exclamation-triangle"></i><p>Failed to load freelancers</p></div>';
+      }
+    }
+
+    // ========== LOAD JOBS ==========
+    async function loadJobs() {
+      try {
+        jobsContainer.innerHTML = `
+          <div class="skeleton-card">
+            <div class="skeleton-line" style="width: 30%;"></div>
+            <div class="skeleton-line" style="height: 24px;"></div>
+            <div class="skeleton-line" style="width: 90%;"></div>
+            <div class="skeleton-line" style="width: 70%;"></div>
+          </div>
+          <div class="skeleton-card">
+            <div class="skeleton-line" style="width: 30%;"></div>
+            <div class="skeleton-line" style="height: 24px;"></div>
+            <div class="skeleton-line" style="width: 90%;"></div>
+            <div class="skeleton-line" style="width: 70%;"></div>
+          </div>
+        `;
+
+        const jobsRef = collection(db, 'jobs');
+        const q = query(
+          jobsRef,
+          where('status', '==', 'open'),
+          orderBy('createdAt', 'desc'),
+          limit(5)
+        );
+        const snapshot = await getDocs(q);
+        
+        if (snapshot.empty) {
+          jobsContainer.innerHTML = '<div class="empty-state"><i class="fas fa-briefcase"></i><p>No jobs available</p></div>';
+          return;
+        }
+
+        let html = '';
+        for (const doc of snapshot.docs) {
+          const job = doc.data();
+          const createdAt = job.createdAt?.toDate?.();
+          const timeAgo = createdAt ? formatTimeAgo(createdAt) : 'Just now';
+          
+          let clientName = 'Anonymous';
+          if (job.clientId) {
+            try {
+              const clientSnap = await getDoc(doc(db, 'users', job.clientId));
+              if (clientSnap.exists()) {
+                clientName = clientSnap.data().displayName || 'Anonymous';
+              }
+            } catch (e) {}
+          }
+          
+          html += `
+            <div class="job-card" onclick="window.location.href='open.html?job=${doc.id}'">
+              <div class="job-header">
+                <div class="job-poster">
+                  <i class="fas fa-user-circle"></i>
+                  <span>${escapeHTML(clientName)}</span>
+                </div>
+                <div class="job-time">
+                  <i class="far fa-clock"></i> ${timeAgo}
+                </div>
+              </div>
+              <div class="job-featured">✨ Featured</div>
+              <h3 class="job-title">${escapeHTML(job.title || 'Untitled')}</h3>
+              <p class="job-description">${escapeHTML(job.description?.substring(0, 100) || 'No description')}...</p>
+              <div class="job-details">
+                <span class="job-detail-item">💰 ${formatNPR(job.budget)}</span>
+                <span class="job-detail-item">📊 ${job.experience || 'Any'}</span>
+                <span class="job-detail-item">📍 ${job.location || 'Remote'}</span>
+              </div>
+              <a href="open.html?job=${doc.id}" class="job-apply" onclick="event.stopPropagation();">Apply Now →</a>
+            </div>
+          `;
+        }
+        jobsContainer.innerHTML = html;
+        allJobs = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+      } catch (error) {
+        console.error('Error loading jobs:', error);
+        try {
+          const jobsRef = collection(db, 'jobs');
+          const q = query(jobsRef, limit(5));
+          const snapshot = await getDocs(q);
+          
+          if (snapshot.empty) {
+            jobsContainer.innerHTML = '<div class="empty-state"><i class="fas fa-briefcase"></i><p>No jobs available</p></div>';
+            return;
+          }
+
+          let html = '';
+          const jobs = [];
+          snapshot.forEach(doc => jobs.push({ id: doc.id, ...doc.data() }));
+          
+          jobs.sort((a, b) => {
+            const dateA = a.createdAt?.toDate?.() || new Date(0);
+            const dateB = b.createdAt?.toDate?.() || new Date(0);
+            return dateB - dateA;
+          });
+          
+          for (const job of jobs.slice(0, 5)) {
+            const createdAt = job.createdAt?.toDate?.();
+            const timeAgo = createdAt ? formatTimeAgo(createdAt) : 'Just now';
+            
+            let clientName = 'Anonymous';
+            if (job.clientId) {
+              try {
+                const clientSnap = await getDoc(doc(db, 'users', job.clientId));
+                if (clientSnap.exists()) {
+                  clientName = clientSnap.data().displayName || 'Anonymous';
+                }
+              } catch (e) {}
+            }
+            
+            html += `
+              <div class="job-card" onclick="window.location.href='open.html?job=${job.id}'">
+                <div class="job-header">
+                  <div class="job-poster">
+                    <i class="fas fa-user-circle"></i>
+                    <span>${escapeHTML(clientName)}</span>
+                  </div>
+                  <div class="job-time">
+                    <i class="far fa-clock"></i> ${timeAgo}
+                  </div>
+                </div>
+                <div class="job-featured">✨ Featured</div>
+                <h3 class="job-title">${escapeHTML(job.title || 'Untitled')}</h3>
+                <p class="job-description">${escapeHTML(job.description?.substring(0, 100) || 'No description')}...</p>
+                <div class="job-details">
+                  <span class="job-detail-item">💰 ${formatNPR(job.budget)}</span>
+                  <span class="job-detail-item">📊 ${job.experience || 'Any'}</span>
+                  <span class="job-detail-item">📍 ${job.location || 'Remote'}</span>
+                </div>
+                <a href="open.html?job=${job.id}" class="job-apply" onclick="event.stopPropagation();">Apply Now →</a>
+              </div>
+            `;
+          }
+          jobsContainer.innerHTML = html;
+          allJobs = jobs;
+        } catch (e) {
+          jobsContainer.innerHTML = '<div class="empty-state"><i class="fas fa-exclamation-triangle"></i><p>Failed to load jobs</p></div>';
+        }
+      }
+    }
+
+    // ========== SEARCH FUNCTION ==========
+    function filterJobs() {
+      const term = searchInput.value.toLowerCase().trim();
+      
+      if (!term) {
+        // Show all normal content
+        welcomeBanner.classList.remove('search-active');
+        searchResultsTitle.classList.remove('show');
+        jobsHeader.style.display = 'block';
+        freelancersHeader.style.display = 'block';
+        freelancersContainer.style.display = 'grid';
+        loadJobs();
+        return;
+      }
+
+      // Hide normal content, show search results
+      welcomeBanner.classList.add('search-active');
+      searchResultsTitle.classList.add('show');
+      jobsHeader.style.display = 'none';
+      freelancersHeader.style.display = 'none';
+      freelancersContainer.style.display = 'none';
+
+      if (!allJobs.length) return;
+
+      const filtered = allJobs.filter(job => 
+        job.title?.toLowerCase().includes(term) ||
+        job.description?.toLowerCase().includes(term) ||
+        job.category?.toLowerCase().includes(term) ||
+        job.location?.toLowerCase().includes(term)
+      );
+
+      if (filtered.length === 0) {
+        jobsContainer.innerHTML = '<div class="empty-state"><i class="fas fa-search"></i><p>No jobs match your search</p></div>';
+        return;
+      }
+
+      let html = '';
+      filtered.slice(0, 5).forEach(job => {
+        const createdAt = job.createdAt?.toDate?.();
+        const timeAgo = createdAt ? formatTimeAgo(createdAt) : 'Just now';
+        
+        html += `
+          <div class="job-card" onclick="window.location.href='open.html?job=${job.id}'">
+            <div class="job-header">
+              <div class="job-poster">
+                <i class="fas fa-user-circle"></i>
+                <span>${escapeHTML(job.clientName || 'Anonymous')}</span>
+              </div>
+              <div class="job-time">
+                <i class="far fa-clock"></i> ${timeAgo}
+              </div>
+            </div>
+            <div class="job-featured">✨ Featured</div>
+            <h3 class="job-title">${escapeHTML(job.title || 'Untitled')}</h3>
+            <p class="job-description">${escapeHTML(job.description?.substring(0, 100) || 'No description')}...</p>
+            <div class="job-details">
+              <span class="job-detail-item">💰 ${formatNPR(job.budget)}</span>
+              <span class="job-detail-item">📊 ${job.experience || 'Any'}</span>
+              <span class="job-detail-item">📍 ${job.location || 'Remote'}</span>
+            </div>
+            <a href="open.html?job=${job.id}" class="job-apply" onclick="event.stopPropagation();">Apply Now →</a>
+          </div>
+        `;
+      });
+      jobsContainer.innerHTML = html;
+    }
+
+    // ========== EVENT LISTENERS ==========
+    searchInput?.addEventListener('input', debounce(filterJobs, 300));
+
+    // ========== INIT ==========
+    onAuthStateChanged(auth, renderAuthUI);
+    loadTopFreelancers();
+    loadJobs();
+  </script>
+</body>
+</html>

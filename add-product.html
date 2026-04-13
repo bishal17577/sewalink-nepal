@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>Add Product - SewaLink</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Inter', sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      padding: 1rem;
+    }
+
+    .container {
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .back-button {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: white;
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+      background: rgba(255,255,255,0.2);
+      padding: 0.5rem 1rem;
+      border-radius: 30px;
+      backdrop-filter: blur(5px);
+    }
+
+    .form-card {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      border-radius: 30px;
+      padding: 2rem 1.5rem;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+      border: 1px solid rgba(255,255,255,0.2);
+    }
+
+    .form-header {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+
+    .form-header i {
+      font-size: 3rem;
+      color: #667eea;
+      margin-bottom: 1rem;
+    }
+
+    .form-header h1 {
+      color: #1a1a2e;
+      margin-bottom: 0.5rem;
+    }
+
+    .form-header p {
+      color: #64748b;
+    }
+
+    .form-group {
+      margin-bottom: 1.5rem;
+    }
+
+    label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #334155;
+      margin-bottom: 0.4rem;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 0.8rem 1rem;
+      border: 2px solid #e2e8f0;
+      border-radius: 16px;
+      font-size: 0.95rem;
+      transition: all 0.2s ease;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: #667eea;
+      outline: none;
+    }
+
+    /* Image Upload Area */
+    .image-upload-area {
+      border: 2px dashed #667eea;
+      border-radius: 20px;
+      padding: 2rem;
+      text-align: center;
+      cursor: pointer;
+      background: #f8f9fa;
+      transition: all 0.3s ease;
+    }
+
+    .image-upload-area:hover {
+      background: #e8eef7;
+    }
+
+    .image-upload-area i {
+      font-size: 3rem;
+      color: #667eea;
+      margin-bottom: 1rem;
+    }
+
+    .image-preview-container {
+      margin-top: 1rem;
+      position: relative;
+      display: none;
+    }
+
+    .image-preview-container.show {
+      display: block;
+    }
+
+    .image-preview {
+      width: 100%;
+      max-height: 200px;
+      object-fit: contain;
+      border-radius: 12px;
+      border: 2px solid #667eea;
+    }
+
+    .remove-image {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: #ef4444;
+      color: white;
+      border: none;
+      cursor: pointer;
+      font-size: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .image-info {
+      margin-top: 0.5rem;
+      font-size: 0.8rem;
+      color: #64748b;
+    }
+
+    /* Sample Images */
+    .sample-section {
+      margin-top: 2rem;
+      padding-top: 2rem;
+      border-top: 1px solid #e2e8f0;
+    }
+
+    .sample-section h3 {
+      color: #1a1a2e;
+      margin-bottom: 1rem;
+      font-size: 1rem;
+    }
+
+    .sample-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.8rem;
+    }
+
+    .sample-item {
+      cursor: pointer;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 2px solid transparent;
+      transition: all 0.3s ease;
+    }
+
+    .sample-item:hover {
+      transform: scale(1.05);
+      border-color: #667eea;
+    }
+
+    .sample-item img {
+      width: 100%;
+      height: 100px;
+      object-fit: cover;
+    }
+
+    /* URL Input */
+    .url-input-group {
+      display: flex;
+      gap: 0.5rem;
+      margin-top: 1rem;
+    }
+
+    .url-input-group input {
+      flex: 1;
+    }
+
+    .btn-url {
+      padding: 0 1.5rem;
+      background: #667eea;
+      color: white;
+      border: none;
+      border-radius: 16px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    .btn-primary {
+      width: 100%;
+      padding: 1rem;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      color: white;
+      border: none;
+      border-radius: 30px;
+      font-weight: 600;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 20px rgba(102,126,234,0.3);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .btn-secondary {
+      width: 100%;
+      padding: 0.8rem;
+      background: white;
+      color: #667eea;
+      border: 2px solid #667eea;
+      border-radius: 30px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      margin-top: 0.5rem;
+    }
+
+    .loading-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0,0,0,0.7);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      z-index: 2000;
+    }
+
+    .loading-spinner {
+      width: 50px;
+      height: 50px;
+      border: 5px solid #f3f3f3;
+      border-top: 5px solid #667eea;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+    }
+
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    .success-modal {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0,0,0,0.7);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      z-index: 2000;
+    }
+
+    .modal-content {
+      background: white;
+      border-radius: 30px;
+      padding: 2rem;
+      max-width: 400px;
+      text-align: center;
+    }
+
+    .modal-content i {
+      font-size: 4rem;
+      color: #22c55e;
+      margin-bottom: 1rem;
+    }
+
+    .alert {
+      position: fixed;
+      top: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: white;
+      padding: 1rem 2rem;
+      border-radius: 50px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+      z-index: 2001;
+      display: none;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .alert.show {
+      display: flex;
+    }
+
+    .alert.success {
+      border-left: 4px solid #22c55e;
+    }
+
+    .alert.error {
+      border-left: 4px solid #ef4444;
+    }
+
+    .tab-buttons {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .tab-btn {
+      flex: 1;
+      padding: 0.8rem;
+      background: white;
+      color: #667eea;
+      border: 2px solid #667eea;
+      border-radius: 30px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .tab-btn.active {
+      background: #667eea;
+      color: white;
+    }
+
+    .tab-content {
+      display: none;
+    }
+
+    .tab-content.active {
+      display: block;
+    }
+
+    .file-name {
+      margin-top: 0.5rem;
+      font-size: 0.8rem;
+      color: #64748b;
+      word-break: break-all;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <a href="javascript:history.back()" class="back-button">
+      <i class="fas fa-arrow-left"></i> Back to Shop
+    </a>
+
+    <div class="form-card">
+      <div class="form-header">
+        <i class="fas fa-box"></i>
+        <h1>Add Product</h1>
+        <p>Add your product with an image</p>
+      </div>
+
+      <div id="shopInfo" style="background: #f1f5f9; padding: 1rem; border-radius: 16px; margin-bottom: 1.5rem; display: none;">
+        <p><strong>Shop:</strong> <span id="shopNameDisplay"></span></p>
+      </div>
+
+      <!-- Tab Buttons -->
+      <div class="tab-buttons">
+        <button class="tab-btn active" id="uploadTab">📤 Upload Image</button>
+        <button class="tab-btn" id="sampleTab">🖼️ Sample Images</button>
+      </div>
+
+      <!-- Upload Tab -->
+      <div class="tab-content active" id="uploadTabContent">
+        <div class="image-upload-area" id="imageUpload">
+          <i class="fas fa-cloud-upload-alt"></i>
+          <p>Click to select an image</p>
+          <p style="font-size: 0.8rem; color: #666;">JPG, PNG, GIF (Max 2MB)</p>
+          <input type="file" id="productImage" accept="image/*" style="display: none;">
+        </div>
+      </div>
+
+      <!-- Sample Images Tab -->
+      <div class="tab-content" id="sampleTabContent">
+        <div class="sample-section">
+          <div class="sample-grid">
+            <div class="sample-item" onclick="selectSampleImage('https://images.unsplash.com/photo-1505740420928-5e560c06d30e')">
+              <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e" alt="Headphones">
+            </div>
+            <div class="sample-item" onclick="selectSampleImage('https://images.unsplash.com/photo-1523275335684-37898b6baf30')">
+              <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30" alt="Watch">
+            </div>
+            <div class="sample-item" onclick="selectSampleImage('https://images.unsplash.com/photo-1542291026-7eec264c27ff')">
+              <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff" alt="Shoes">
+            </div>
+            <div class="sample-item" onclick="selectSampleImage('https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f')">
+              <img src="https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f" alt="Camera">
+            </div>
+            <div class="sample-item" onclick="selectSampleImage('https://images.unsplash.com/photo-1532298229144-0ec0c57515c7')">
+              <img src="https://images.unsplash.com/photo-1532298229144-0ec0c57515c7" alt="Bike">
+            </div>
+            <div class="sample-item" onclick="selectSampleImage('https://images.unsplash.com/photo-1509695507497-903c140c43b0')">
+              <img src="https://images.unsplash.com/photo-1509695507497-903c140c43b0" alt="Book">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Image Preview -->
+      <div class="image-preview-container" id="imagePreviewContainer">
+        <img class="image-preview" id="imagePreview" src="" alt="Preview">
+        <button class="remove-image" onclick="removeImage()">
+          <i class="fas fa-times"></i>
+        </button>
+        <div class="image-info" id="imageInfo"></div>
+      </div>
+
+      <!-- Manual URL Input (Fallback) -->
+      <div style="margin: 1.5rem 0;">
+        <p style="text-align: center; color: #64748b; margin-bottom: 0.5rem;">- OR -</p>
+        <div class="url-input-group">
+          <input type="url" id="imageUrl" placeholder="Enter image URL directly">
+          <button class="btn-url" onclick="useImageUrl()">Use URL</button>
+        </div>
+      </div>
+
+      <form id="addProductForm">
+        <div class="form-group">
+          <label>Product Name *</label>
+          <input type="text" id="productName" placeholder="e.g., iPhone 13 Pro" required>
+        </div>
+
+        <div class="form-group">
+          <label>Category *</label>
+          <select id="category" required>
+            <option value="">Select category</option>
+            <option value="electronics">📱 Electronics</option>
+            <option value="fashion">👕 Fashion</option>
+            <option value="food">🍔 Food</option>
+            <option value="handmade">🎨 Handmade</option>
+            <option value="services">🔧 Services</option>
+            <option value="other">📦 Other</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Description *</label>
+          <textarea id="description" rows="4" placeholder="Describe your product..." required></textarea>
+        </div>
+
+        <div class="form-group">
+          <label>Price (रु) *</label>
+          <input type="number" id="price" placeholder="1000" min="0" required>
+        </div>
+
+        <div class="form-group">
+          <label>Stock Quantity *</label>
+          <input type="number" id="stock" placeholder="10" min="0" value="1" required>
+        </div>
+
+        <input type="hidden" id="imageData" value="">
+
+        <button type="submit" class="btn-primary" id="submitBtn" disabled>
+          <i class="fas fa-plus"></i> Add Product
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Loading Overlay -->
+  <div class="loading-overlay" id="loadingOverlay">
+    <div class="loading-spinner"></div>
+  </div>
+
+  <!-- Success Modal -->
+  <div class="success-modal" id="successModal">
+    <div class="modal-content">
+      <i class="fas fa-check-circle"></i>
+      <h2>Product Added!</h2>
+      <p>Your product has been added successfully.</p>
+      <button class="btn-primary" id="viewShopBtn" style="margin-top: 1rem;">View Shop</button>
+    </div>
+  </div>
+
+  <!-- Alert -->
+  <div class="alert" id="alert">
+    <i class="fas" id="alertIcon"></i>
+    <span id="alertMessage"></span>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+    import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+    import { 
+      getFirestore, 
+      collection, 
+      addDoc, 
+      serverTimestamp,
+      doc,
+      getDoc,
+      updateDoc,
+      increment
+    } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyCVYHKeB4TXobILCAygM8JIVisKqUGiJ1s",
+      authDomain: "sewalink-ead02.firebaseapp.com",
+      projectId: "sewalink-ead02",
+      storageBucket: "sewalink-ead02.firebasestorage.app",
+      messagingSenderId: "682952754486",
+      appId: "1:682952754486:web:c0bba16496d78234aa1f97"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    // Get shop ID from URL
+    const urlParams = new URLSearchParams(window.location.search);
+    const shopId = urlParams.get('shopId');
+
+    if (!shopId) {
+      showAlert("No shop ID provided", "error");
+      setTimeout(() => window.location.href = "profile.html", 2000);
+    }
+
+    // DOM Elements
+    const shopNameDisplay = document.getElementById('shopNameDisplay');
+    const shopInfo = document.getElementById('shopInfo');
+    const form = document.getElementById('addProductForm');
+    const imageUpload = document.getElementById('imageUpload');
+    const productImage = document.getElementById('productImage');
+    const imagePreviewContainer = document.getElementById('imagePreviewContainer');
+    const imagePreview = document.getElementById('imagePreview');
+    const imageInfo = document.getElementById('imageInfo');
+    const imageData = document.getElementById('imageData');
+    const submitBtn = document.getElementById('submitBtn');
+    const loadingOverlay = document.getElementById('loadingOverlay');
+    const successModal = document.getElementById('successModal');
+    const viewShopBtn = document.getElementById('viewShopBtn');
+    const alert = document.getElementById('alert');
+    const alertIcon = document.getElementById('alertIcon');
+    const alertMessage = document.getElementById('alertMessage');
+    const imageUrl = document.getElementById('imageUrl');
+    
+    // Tab elements
+    const uploadTab = document.getElementById('uploadTab');
+    const sampleTab = document.getElementById('sampleTab');
+    const uploadTabContent = document.getElementById('uploadTabContent');
+    const sampleTabContent = document.getElementById('sampleTabContent');
+
+    let currentUser = null;
+    let shopData = null;
+    let selectedImageUrl = '';
+
+    // Helper Functions
+    function showAlert(message, type = 'success') {
+      alert.className = `alert ${type} show`;
+      alertIcon.className = `fas ${type === 'success' ? 'fa-check-circle' : 'fa-exclamation-circle'}`;
+      alertMessage.textContent = message;
+      
+      setTimeout(() => {
+        alert.classList.remove('show');
+      }, 3000);
+    }
+
+    // Convert file to Base64
+    function fileToBase64(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.readAsDataURL(file);
+        reader.onload = () => resolve(reader.result);
+        reader.onerror = error => reject(error);
+      });
+    }
+
+    // Tab switching
+    uploadTab.addEventListener('click', () => {
+      uploadTab.classList.add('active');
+      sampleTab.classList.remove('active');
+      uploadTabContent.classList.add('active');
+      sampleTabContent.classList.remove('active');
+    });
+
+    sampleTab.addEventListener('click', () => {
+      sampleTab.classList.add('active');
+      uploadTab.classList.remove('active');
+      sampleTabContent.classList.add('active');
+      uploadTabContent.classList.remove('active');
+    });
+
+    // Select sample image
+    window.selectSampleImage = function(url) {
+      selectedImageUrl = url;
+      imagePreview.src = url;
+      imagePreviewContainer.classList.add('show');
+      imageInfo.textContent = '✓ Sample image selected';
+      imageData.value = url;
+      submitBtn.disabled = false;
+      showAlert('Sample image selected', 'success');
+    };
+
+    // Use image URL
+    window.useImageUrl = function() {
+      const url = imageUrl.value.trim();
+      if (!url) {
+        showAlert('Please enter an image URL', 'error');
+        return;
+      }
+      
+      selectedImageUrl = url;
+      imagePreview.src = url;
+      imagePreviewContainer.classList.add('show');
+      imageInfo.textContent = '✓ Image URL added';
+      imageData.value = url;
+      submitBtn.disabled = false;
+      showAlert('Image URL added', 'success');
+    };
+
+    // Remove image
+    window.removeImage = function() {
+      selectedImageUrl = '';
+      imagePreviewContainer.classList.remove('show');
+      imagePreview.src = '';
+      imageData.value = '';
+      imageUrl.value = '';
+      submitBtn.disabled = true;
+      productImage.value = '';
+    };
+
+    // Load shop info
+    async function loadShopInfo() {
+      try {
+        const shopRef = doc(db, 'shops', shopId);
+        const shopSnap = await getDoc(shopRef);
+        
+        if (shopSnap.exists()) {
+          shopData = shopSnap.data();
+          shopNameDisplay.textContent = shopData.shopName;
+          shopInfo.style.display = 'block';
+        }
+      } catch (error) {
+        console.error('Error loading shop:', error);
+      }
+    }
+
+    // Image upload handler
+    imageUpload.addEventListener('click', () => productImage.click());
+    
+    productImage.addEventListener('change', async (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+
+      // Check file size (max 2MB for Firestore)
+      if (file.size > 2 * 1024 * 1024) {
+        showAlert('Image too large. Maximum size is 2MB', 'error');
+        return;
+      }
+
+      loadingOverlay.style.display = 'flex';
+      
+      try {
+        // Convert to Base64
+        const base64 = await fileToBase64(file);
+        
+        selectedImageUrl = base64;
+        imagePreview.src = base64;
+        imagePreviewContainer.classList.add('show');
+        imageInfo.textContent = `File: ${file.name} (${(file.size / 1024).toFixed(1)} KB)`;
+        imageData.value = base64;
+        submitBtn.disabled = false;
+        
+        showAlert('Image loaded successfully', 'success');
+      } catch (error) {
+        console.error('Error loading image:', error);
+        showAlert('Failed to load image', 'error');
+      } finally {
+        loadingOverlay.style.display = 'none';
+      }
+    });
+
+    // Form submit handler
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      // Validate inputs
+      const productName = document.getElementById('productName').value.trim();
+      const category = document.getElementById('category').value;
+      const description = document.getElementById('description').value.trim();
+      const price = document.getElementById('price').value;
+      const stock = document.getElementById('stock').value;
+
+      if (!productName || !category || !description || !price || !stock) {
+        showAlert('Please fill in all required fields', 'error');
+        return;
+      }
+
+      if (!selectedImageUrl) {
+        showAlert('Please add a product image', 'error');
+        return;
+      }
+
+      if (!currentUser) {
+        showAlert('You must be logged in', 'error');
+        return;
+      }
+
+      loadingOverlay.style.display = 'flex';
+      submitBtn.disabled = true;
+
+      try {
+        // Create product data
+        const productData = {
+          shopId: shopId,
+          sellerId: currentUser.uid,
+          name: productName,
+          category: category,
+          description: description,
+          price: Number(price),
+          stock: Number(stock),
+          image: selectedImageUrl, // Store as Base64 or URL
+          views: 0,
+          sold: 0,
+          createdAt: serverTimestamp(),
+          updatedAt: serverTimestamp()
+        };
+
+        console.log('Adding product...');
+
+        // Add to Firestore
+        const productsRef = collection(db, 'products');
+        const docRef = await addDoc(productsRef, productData);
+        
+        console.log('Product added with ID:', docRef.id);
+
+        // Update shop product count
+        const shopRef = doc(db, 'shops', shopId);
+        await updateDoc(shopRef, {
+          totalProducts: increment(1)
+        });
+
+        // Show success
+        loadingOverlay.style.display = 'none';
+        successModal.style.display = 'flex';
+        
+      } catch (error) {
+        console.error('Error adding product:', error);
+        loadingOverlay.style.display = 'none';
+        showAlert('Error: ' + error.message, 'error');
+        submitBtn.disabled = false;
+      }
+    });
+
+    // View shop button
+    viewShopBtn.addEventListener('click', () => {
+      window.location.href = `view-shop.html?id=${shopId}`;
+    });
+
+    // Auth state
+    onAuthStateChanged(auth, (user) => {
+      if (!user) {
+        window.location.href = `sign-in.html?redirect=add-product.html?shopId=${shopId}`;
+        return;
+      }
+      currentUser = user;
+      loadShopInfo();
+    });
+
+    // Make functions global
+    window.selectSampleImage = selectSampleImage;
+    window.useImageUrl = useImageUrl;
+    window.removeImage = removeImage;
+  </script>
+</body>
+</html>

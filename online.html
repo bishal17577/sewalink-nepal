@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  
+  <title>Sell Online - SewaLink</title>
+  <meta name="description" content="Sell products online and earn coins">
+  
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="theme-color" content="#10b981">
+  
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Inter', sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #10b981, #059669);
+      min-height: 100vh;
+    }
+
+    .app-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem;
+      background: white;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+
+    .logo {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: #1a1a2e;
+      text-decoration: none;
+    }
+    .logo span {
+      color: #10b981;
+    }
+
+    .back-btn {
+      background: none;
+      border: none;
+      font-size: 1.5rem;
+      cursor: pointer;
+      color: #1a1a2e;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 2rem auto;
+      padding: 0 1rem;
+    }
+
+    .balance-card {
+      background: white;
+      border-radius: 20px;
+      padding: 1.5rem;
+      margin-bottom: 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    }
+
+    .balance-label {
+      color: #64748b;
+    }
+
+    .balance-amount {
+      font-size: 2rem;
+      font-weight: 700;
+      color: #10b981;
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .action-btn {
+      flex: 1;
+      padding: 1rem;
+      border: none;
+      border-radius: 10px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      transition: all 0.3s;
+    }
+
+    .sell-btn {
+      background: white;
+      color: #10b981;
+    }
+
+    .sell-btn:hover {
+      background: #10b981;
+      color: white;
+    }
+
+    .my-products-btn {
+      background: rgba(255,255,255,0.2);
+      color: white;
+    }
+
+    .my-products-btn:hover {
+      background: rgba(255,255,255,0.3);
+    }
+
+    .categories {
+      display: flex;
+      gap: 0.5rem;
+      margin-bottom: 2rem;
+      flex-wrap: wrap;
+    }
+
+    .category-btn {
+      padding: 0.5rem 1.5rem;
+      border: none;
+      border-radius: 30px;
+      background: rgba(255,255,255,0.2);
+      color: white;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .category-btn.active,
+    .category-btn:hover {
+      background: white;
+      color: #10b981;
+    }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+    }
+
+    .product-card {
+      background: white;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+      transition: all 0.3s;
+      cursor: pointer;
+    }
+
+    .product-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+    }
+
+    .product-image {
+      height: 200px;
+      background-size: cover;
+      background-position: center;
+      position: relative;
+    }
+
+    .product-category {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: #10b981;
+      color: white;
+      padding: 0.3rem 1rem;
+      border-radius: 30px;
+      font-size: 0.8rem;
+    }
+
+    .product-info {
+      padding: 1.5rem;
+    }
+
+    .product-title {
+      font-size: 1.2rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+
+    .product-seller {
+      color: #64748b;
+      font-size: 0.9rem;
+      margin-bottom: 0.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .seller-avatar {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+    }
+
+    .product-price {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: #10b981;
+      margin-bottom: 0.5rem;
+    }
+
+    .product-commission {
+      color: #f59e0b;
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+    }
+
+    .buy-btn {
+      width: 100%;
+      padding: 0.8rem;
+      background: #10b981;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .buy-btn:hover {
+      background: #059669;
+    }
+
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0,0,0,0.8);
+      z-index: 2000;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+
+    .modal.active {
+      display: flex;
+    }
+
+    .modal-content {
+      background: white;
+      border-radius: 20px;
+      padding: 2rem;
+      max-width: 500px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 2rem;
+    }
+
+    .modal-header h2 {
+      font-size: 1.5rem;
+    }
+
+    .modal-close {
+      background: none;
+      border: none;
+      font-size: 2rem;
+      cursor: pointer;
+      color: #64748b;
+    }
+
+    .form-group {
+      margin-bottom: 1.5rem;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 0.5rem;
+      font-weight: 600;
+    }
+
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+      width: 100%;
+      padding: 0.8rem;
+      border: 2px solid #e2e8f0;
+      border-radius: 10px;
+      font-size: 1rem;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus,
+    .form-group select:focus {
+      border-color: #10b981;
+      outline: none;
+    }
+
+    .image-preview {
+      width: 100%;
+      height: 200px;
+      border: 2px dashed #e2e8f0;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1rem;
+      background-size: cover;
+      background-position: center;
+    }
+
+    .submit-btn {
+      width: 100%;
+      padding: 1rem;
+      background: #10b981;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: white;
+      display: flex;
+      justify-content: space-around;
+      padding: 1rem;
+      border-top: 1px solid #f1f5f9;
+    }
+
+    .nav-item {
+      text-decoration: none;
+      color: #64748b;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      font-size: 0.8rem;
+    }
+
+    .nav-item.active {
+      color: #10b981;
+    }
+
+    .nav-item i {
+      font-size: 1.2rem;
+      margin-bottom: 0.2rem;
+    }
+  </style>
+</head>
+<body>
+  <header class="app-header">
+    <button class="back-btn" onclick="history.back()"><i class="fas fa-arrow-left"></i></button>
+    <a href="index.html" class="logo">SEWA<span>Link</span></a>
+    <div style="width: 24px;"></div>
+  </header>
+
+  <div class="container">
+    <div class="balance-card">
+      <span class="balance-label">Your Balance</span>
+      <span class="balance-amount" id="userBalance">0</span>
+    </div>
+
+    <div class="header-actions">
+      <button class="action-btn sell-btn" onclick="openSellModal()">
+        <i class="fas fa-plus"></i> Sell a Product
+      </button>
+      <button class="action-btn my-products-btn" onclick="showMyProducts()">
+        <i class="fas fa-box"></i> My Products
+      </button>
+    </div>
+
+    <div class="categories">
+      <button class="category-btn active" onclick="filterProducts('all')">All</button>
+      <button class="category-btn" onclick="filterProducts('handmade')">Handmade</button>
+      <button class="category-btn" onclick="filterProducts('digital')">Digital</button>
+      <button class="category-btn" onclick="filterProducts('art')">Art</button>
+      <button class="category-btn" onclick="filterProducts('photography')">Photography</button>
+      <button class="category-btn" onclick="filterProducts('books')">Books</button>
+    </div>
+
+    <div id="productsContainer" class="products-grid">
+      <!-- Products will be loaded here -->
+    </div>
+  </div>
+
+  <!-- Sell Product Modal -->
+  <div class="modal" id="sellModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>Sell a Product</h2>
+        <button class="modal-close" onclick="closeSellModal()">&times;</button>
+      </div>
+
+      <form id="sellForm" onsubmit="submitProduct(event)">
+        <div class="form-group">
+          <label>Product Title</label>
+          <input type="text" id="productTitle" required>
+        </div>
+
+        <div class="form-group">
+          <label>Category</label>
+          <select id="productCategory" required>
+            <option value="handmade">Handmade</option>
+            <option value="digital">Digital</option>
+            <option value="art">Art</option>
+            <option value="photography">Photography</option>
+            <option value="books">Books</option>
+            <option value="other">Other</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Description</label>
+          <textarea id="productDescription" rows="4" required></textarea>
+        </div>
+
+        <div class="form-group">
+          <label>Price (रु)</label>
+          <input type="number" id="productPrice" min="1" required>
+        </div>
+
+        <div class="form-group">
+          <label>Commission (coins)</label>
+          <input type="number" id="productCommission" min="1" value="10" required>
+        </div>
+
+        <div class="form-group">
+          <label>Product Image</label>
+          <div class="image-preview" id="imagePreview" onclick="document.getElementById('productImage').click()">
+            <i class="fas fa-cloud-upload-alt" style="font-size: 3rem; color: #94a3b8;"></i>
+            <p>Click to upload image</p>
+          </div>
+          <input type="file" id="productImage" accept="image/*" style="display: none;" onchange="previewImage(this)">
+        </div>
+
+        <button type="submit" class="submit-btn">List Product</button>
+      </form>
+    </div>
+  </div>
+
+  <nav class="bottom-nav">
+    <a href="index.html" class="nav-item"><i class="fas fa-home"></i><span>Home</span></a>
+    <a href="earn.html" class="nav-item active"><i class="fas fa-coins"></i><span>Earn</span></a>
+    <a href="profile.html" class="nav-item"><i class="fas fa-user"></i><span>Profile</span></a>
+  </nav>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+    import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+    import { 
+      getFirestore, 
+      doc, 
+      getDoc, 
+      updateDoc, 
+      increment,
+      addDoc,
+      collection,
+      query,
+      where,
+      getDocs,
+      serverTimestamp,
+      orderBy,
+      limit
+    } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+    import {
+      getStorage,
+      ref,
+      uploadBytes,
+      getDownloadURL
+    } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-storage.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyCVYHKeB4TXobILCAygM8JIVisKqUGiJ1s",
+      authDomain: "sewalink-ead02.firebaseapp.com",
+      projectId: "sewalink-ead02",
+      storageBucket: "sewalink-ead02.firebasestorage.app",
+      messagingSenderId: "682952754486",
+      appId: "1:682952754486:web:c0bba16496d78234aa1f97"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+    const storage = getStorage(app);
+
+    let currentUser = null;
+    let allProducts = [];
+
+    const userBalance = document.getElementById('userBalance');
+    const productsContainer = document.getElementById('productsContainer');
+    const sellModal = document.getElementById('sellModal');
+
+    onAuthStateChanged(auth, async (user) => {
+      if (user) {
+        currentUser = user;
+        await loadUserData();
+        await loadProducts();
+      } else {
+        window.location.href = 'sign-in.html?redirect=online.html';
+      }
+    });
+
+    async function loadUserData() {
+      const userRef = doc(db, 'users', currentUser.uid);
+      const userSnap = await getDoc(userRef);
+      if (userSnap.exists()) {
+        userBalance.textContent = userSnap.data().coins || 0;
+      }
+    }
+
+    async function loadProducts() {
+      const productsQuery = query(
+        collection(db, 'products'),
+        orderBy('createdAt', 'desc'),
+        limit(50)
+      );
+      
+      const productsSnap = await getDocs(productsQuery);
+      allProducts = [];
+      
+      productsSnap.forEach(doc => {
+        allProducts.push({ id: doc.id, ...doc.data() });
+      });
+
+      renderProducts(allProducts);
+    }
+
+    function renderProducts(products) {
+      if (products.length === 0) {
+        productsContainer.innerHTML = `
+          <div style="grid-column: 1/-1; text-align: center; padding: 3rem; background: white; border-radius: 20px;">
+            <i class="fas fa-store" style="font-size: 3rem; color: #94a3b8; margin-bottom: 1rem;"></i>
+            <p style="color: #64748b;">No products available yet</p>
+          </div>
+        `;
+        return;
+      }
+
+      productsContainer.innerHTML = products.map(product => `
+        <div class="product-card" onclick="viewProduct('${product.id}')">
+          <div class="product-image" style="background-image: url('${product.image || 'https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=400'}')">
+            <span class="product-category">${product.category}</span>
+          </div>
+          <div class="product-info">
+            <h3 class="product-title">${product.title}</h3>
+            <div class="product-seller">
+              <img src="${product.sellerPhoto || 'https://ui-avatars.com/api/?name=' + encodeURIComponent(product.sellerName || 'Seller')}" class="seller-avatar">
+              <span>${product.sellerName || 'Seller'}</span>
+            </div>
+            <div class="product-price">रु ${product.price}</div>
+            <div class="product-commission">You earn: ${product.commission} coins</div>
+            <button class="buy-btn" onclick="buyProduct('${product.id}')" ${product.sellerId === currentUser?.uid ? 'disabled' : ''}>
+              ${product.sellerId === currentUser?.uid ? 'Your Product' : 'Buy Now'}
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    window.filterProducts = function(category) {
+      document.querySelectorAll('.category-btn').forEach(btn => btn.classList.remove('active'));
+      event.target.classList.add('active');
+      
+      if (category === 'all') {
+        renderProducts(allProducts);
+      } else {
+        const filtered = allProducts.filter(p => p.category === category);
+        renderProducts(filtered);
+      }
+    };
+
+    window.openSellModal = function() {
+      sellModal.classList.add('active');
+    };
+
+    window.closeSellModal = function() {
+      sellModal.classList.remove('active');
+      document.getElementById('sellForm').reset();
+      document.getElementById('imagePreview').innerHTML = `
+        <i class="fas fa-cloud-upload-alt" style="font-size: 3rem; color: #94a3b8;"></i>
+        <p>Click to upload image</p>
+      `;
+    };
+
+    window.previewImage = function(input) {
+      const preview = document.getElementById('imagePreview');
+      if (input.files && input.files[0]) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          preview.style.backgroundImage = `url('${e.target.result}')`;
+          preview.innerHTML = '';
+        };
+        reader.readAsDataURL(input.files[0]);
+      }
+    };
+
+    window.submitProduct = async function(event) {
+      event.preventDefault();
+
+      const title = document.getElementById('productTitle').value;
+      const category = document.getElementById('productCategory').value;
+      const description = document.getElementById('productDescription').value;
+      const price = parseInt(document.getElementById('productPrice').value);
+      const commission = parseInt(document.getElementById('productCommission').value);
+      const imageFile = document.getElementById('productImage').files[0];
+
+      if (!imageFile) {
+        alert('Please upload a product image');
+        return;
+      }
+
+      try {
+        // Upload image to storage
+        const storageRef = ref(storage, `products/${Date.now()}_${imageFile.name}`);
+        await uploadBytes(storageRef, imageFile);
+        const imageUrl = await getDownloadURL(storageRef);
+
+        const userRef = doc(db, 'users', currentUser.uid);
+        const userSnap = await getDoc(userRef);
+        const userData = userSnap.data();
+
+        const productData = {
+          title: title,
+          category: category,
+          description: description,
+          price: price,
+          commission: commission,
+          image: imageUrl,
+          sellerId: currentUser.uid,
+          sellerName: userData.displayName || 'Seller',
+          sellerPhoto: userData.photoURL || '',
+          status: 'available',
+          createdAt: serverTimestamp()
+        };
+
+        await addDoc(collection(db, 'products'), productData);
+
+        closeSellModal();
+        await loadProducts();
+        alert('Product listed successfully!');
+
+      } catch (error) {
+        console.error('Error listing product:', error);
+        alert('Failed to list product');
+      }
+    };
+
+    window.buyProduct = async function(productId) {
+      const product = allProducts.find(p => p.id === productId);
+      
+      if (!confirm(`Buy ${product.title} for रु ${product.price}? You'll earn ${product.commission} coins!`)) {
+        return;
+      }
+
+      try {
+        const userRef = doc(db, 'users', currentUser.uid);
+        await updateDoc(userRef, {
+          coins: increment(product.commission)
+        });
+
+        await addDoc(collection(db, 'purchases'), {
+          productId: productId,
+          productTitle: product.title,
+          buyerId: currentUser.uid,
+          buyerName: currentUser.displayName || 'Buyer',
+          sellerId: product.sellerId,
+          price: product.price,
+          commission: product.commission,
+          purchasedAt: serverTimestamp()
+        });
+
+        await addDoc(collection(db, 'earnings'), {
+          userId: currentUser.uid,
+          amount: product.commission,
+          description: `Purchased: ${product.title}`,
+          timestamp: serverTimestamp()
+        });
+
+        await loadUserData();
+        alert(`Purchase successful! You earned ${product.commission} coins!`);
+        
+      } catch (error) {
+        console.error('Error purchasing product:', error);
+        alert('Failed to purchase product');
+      }
+    };
+
+    window.viewProduct = function(productId) {
+      // Open product details page
+      window.location.href = `product.html?id=${productId}`;
+    };
+
+    window.showMyProducts = function() {
+      const myProducts = allProducts.filter(p => p.sellerId === currentUser.uid);
+      renderProducts(myProducts);
+      
+      document.querySelectorAll('.category-btn').forEach(btn => btn.classList.remove('active'));
+    };
+  </script>
+</body>
+</html>

@@ -1,0 +1,2058 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  
+  <title>Earn Coins - SewaLink</title>
+  <meta name="description" content="Earn coins through games, tournaments, affiliate marketing, videos, and more">
+  
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="theme-color" content="#f59e0b">
+  
+  <link rel="icon" type="image/png" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='45' fill='%23f59e0b'/%3E%3Cpath d='M30 40 L70 40 L70 60 L30 60 Z' fill='white'/%3E%3Ccircle cx='40' cy='50' r='5' fill='%23f59e0b'/%3E%3Ccircle cx='60' cy='50' r='5' fill='%23f59e0b'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <style>
+    /* ========== RESET & BASE ========== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      position: relative;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" opacity="0.05"><path d="M10 10 L90 10 L90 90 L10 90 Z" fill="none" stroke="white" stroke-width="2"/><circle cx="50" cy="50" r="40" fill="none" stroke="white" stroke-width="2"/></svg>');
+      background-size: 50px 50px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .app-wrapper {
+      position: relative;
+      z-index: 10;
+      min-height: 100vh;
+      padding: 1rem 1rem 80px 1rem;
+    }
+
+    /* ========== HEADER ========== */
+    .app-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.8rem 1rem;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-radius: 100px;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .logo {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: #1a1a2e;
+      text-decoration: none;
+      letter-spacing: -0.5px;
+    }
+    .logo span {
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+    }
+
+    .icon-btn {
+      background: rgba(102, 126, 234, 0.1);
+      border: none;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #667eea;
+      font-size: 1.2rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-decoration: none;
+    }
+    .icon-btn:hover {
+      background: #667eea;
+      color: white;
+      transform: scale(1.1);
+    }
+
+    /* ========== PROFILE DROPDOWN ========== */
+    .profile-container {
+      position: relative;
+      display: inline-block;
+    }
+    .profile-avatar {
+      width: 45px;
+      height: 45px;
+      border-radius: 50%;
+      cursor: pointer;
+      border: 3px solid white;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      object-fit: cover;
+      transition: transform 0.3s ease;
+    }
+    .profile-avatar:hover {
+      transform: scale(1.05);
+    }
+
+    .dropdown-menu {
+      position: absolute;
+      top: 55px;
+      right: 0;
+      background: white;
+      border-radius: 20px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+      width: 280px;
+      padding: 0.75rem;
+      display: none;
+      z-index: 1000;
+      border: 1px solid rgba(0,0,0,0.05);
+    }
+    .dropdown-menu.show {
+      display: block;
+      animation: slideDown 0.3s ease;
+    }
+    @keyframes slideDown {
+      from { opacity: 0; transform: translateY(-10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .user-info {
+      padding: 1rem;
+      border-bottom: 1px solid #f0f0f0;
+    }
+    .user-name {
+      font-weight: 700;
+      color: #1a1a2e;
+      font-size: 1rem;
+    }
+    .user-email {
+      font-size: 0.8rem;
+      color: #666;
+      margin-top: 0.2rem;
+    }
+    .dropdown-item {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.75rem 1rem;
+      text-decoration: none;
+      color: #4a4a4a;
+      font-size: 0.9rem;
+      border-radius: 12px;
+      transition: all 0.2s ease;
+    }
+    .dropdown-item:hover {
+      background: linear-gradient(135deg, #667eea10, #764ba210);
+      color: #667eea;
+      transform: translateX(5px);
+    }
+    .logout-btn {
+      width: 100%;
+      background: none;
+      border: none;
+      text-align: left;
+      padding: 0.75rem 1rem;
+      color: #ff6b6b;
+      border-top: 1px solid #f0f0f0;
+      margin-top: 0.25rem;
+      border-radius: 12px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 0.9rem;
+      transition: all 0.2s ease;
+    }
+    .logout-btn:hover {
+      background: #ff6b6b10;
+      transform: translateX(5px);
+    }
+
+    /* ========== EARN CONTAINER ========== */
+    .earn-container {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    /* ========== BALANCE CARD ========== */
+    .balance-card {
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      border-radius: 30px;
+      padding: 2rem;
+      color: white;
+      margin-bottom: 2rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 20px 40px rgba(245,158,11,0.3);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.02); }
+      100% { transform: scale(1); }
+    }
+
+    .balance-card::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      right: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle, rgba(255,255,255,0.2) 0%, transparent 70%);
+      animation: rotate 20s linear infinite;
+    }
+
+    @keyframes rotate {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .balance-card h2 {
+      font-size: 1.2rem;
+      opacity: 0.9;
+      margin-bottom: 0.5rem;
+      position: relative;
+      font-weight: 500;
+    }
+
+    .balance-card .amount {
+      font-size: 3.5rem;
+      font-weight: 800;
+      position: relative;
+      line-height: 1.2;
+      margin-bottom: 0.5rem;
+    }
+
+    .balance-card .stats {
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      position: relative;
+      margin-top: 1rem;
+    }
+
+    .balance-card .stat {
+      text-align: center;
+    }
+
+    .balance-card .stat-value {
+      font-size: 1.2rem;
+      font-weight: 700;
+    }
+
+    .balance-card .stat-label {
+      font-size: 0.7rem;
+      opacity: 0.8;
+    }
+
+    /* ========== QUICK CATEGORIES ========== */
+    .category-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .category-card {
+      background: white;
+      border-radius: 20px;
+      padding: 1.5rem 1rem;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.3s;
+      border: 2px solid transparent;
+      text-decoration: none;
+      display: block;
+      color: inherit;
+    }
+
+    .category-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+    }
+
+    .category-icon {
+      width: 60px;
+      height: 60px;
+      background: linear-gradient(135deg, #f59e0b20, #d9770620);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 1rem;
+      color: #f59e0b;
+      font-size: 1.8rem;
+    }
+
+    .category-card h3 {
+      font-size: 1rem;
+      margin-bottom: 0.3rem;
+      color: #1a1a2e;
+    }
+
+    .category-card p {
+      font-size: 0.7rem;
+      color: #64748b;
+    }
+
+    /* ========== SECTION HEADER ========== */
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+    }
+
+    .section-header h2 {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: white;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+
+    .section-header a {
+      color: white;
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+      background: rgba(255,255,255,0.2);
+      padding: 0.5rem 1rem;
+      border-radius: 30px;
+      transition: all 0.3s;
+    }
+
+    .section-header a:hover {
+      background: rgba(255,255,255,0.3);
+    }
+
+    /* ========== GAME CARDS ========== */
+    .games-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .game-card {
+      background: white;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+      cursor: pointer;
+      transition: all 0.3s;
+      text-decoration: none;
+      display: block;
+      color: inherit;
+    }
+
+    .game-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+    }
+
+    .game-image {
+      height: 120px;
+      background-size: cover;
+      background-position: center;
+      position: relative;
+    }
+
+    .game-badge {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: #f59e0b;
+      color: white;
+      padding: 0.3rem 0.8rem;
+      border-radius: 30px;
+      font-size: 0.7rem;
+      font-weight: 600;
+    }
+
+    .game-info {
+      padding: 1rem;
+    }
+
+    .game-info h3 {
+      font-size: 1rem;
+      margin-bottom: 0.3rem;
+    }
+
+    .game-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8rem;
+    }
+
+    .game-reward {
+      color: #f59e0b;
+      font-weight: 700;
+    }
+
+    .game-players {
+      color: #64748b;
+    }
+
+    /* ========== VIDEO CARDS ========== */
+    .videos-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .video-card {
+      background: white;
+      border-radius: 20px;
+      overflow: hidden;
+      display: flex;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .video-card:hover {
+      transform: translateX(5px);
+    }
+
+    .video-thumbnail {
+      width: 120px;
+      height: 90px;
+      background-size: cover;
+      background-position: center;
+      position: relative;
+    }
+
+    .video-duration {
+      position: absolute;
+      bottom: 5px;
+      right: 5px;
+      background: rgba(0,0,0,0.8);
+      color: white;
+      padding: 0.2rem 0.4rem;
+      border-radius: 4px;
+      font-size: 0.7rem;
+    }
+
+    .video-info {
+      flex: 1;
+      padding: 1rem;
+    }
+
+    .video-info h3 {
+      font-size: 0.95rem;
+      margin-bottom: 0.3rem;
+    }
+
+    .video-meta {
+      display: flex;
+      gap: 1rem;
+      font-size: 0.75rem;
+      color: #64748b;
+      margin-bottom: 0.5rem;
+    }
+
+    .video-reward {
+      color: #f59e0b;
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+
+    .watch-btn {
+      background: #f59e0b;
+      color: white;
+      border: none;
+      padding: 0.4rem 1rem;
+      border-radius: 30px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .watch-btn:hover {
+      background: #d97706;
+    }
+
+    .watch-btn.watched {
+      background: #22c55e;
+      pointer-events: none;
+    }
+
+    /* ========== SHARE CARDS ========== */
+    .share-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .share-card {
+      background: white;
+      border-radius: 20px;
+      padding: 1.5rem;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .share-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .share-icon {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 1rem;
+      font-size: 2rem;
+    }
+
+    .share-card.facebook .share-icon {
+      background: #1877f220;
+      color: #1877f2;
+    }
+    .share-card.whatsapp .share-icon {
+      background: #25D36620;
+      color: #25D366;
+    }
+    .share-card.twitter .share-icon {
+      background: #1DA1F220;
+      color: #1DA1F2;
+    }
+    .share-card.linkedin .share-icon {
+      background: #0A66C220;
+      color: #0A66C2;
+    }
+
+    .share-reward {
+      background: #f59e0b;
+      color: white;
+      padding: 0.3rem 1rem;
+      border-radius: 30px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      display: inline-block;
+      margin-top: 0.5rem;
+    }
+
+    /* ========== AFFILIATE CARD ========== */
+    .affiliate-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .affiliate-card {
+      background: white;
+      border-radius: 20px;
+      padding: 1.5rem;
+    }
+
+    .affiliate-header {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .affiliate-icon {
+      width: 50px;
+      height: 50px;
+      background: linear-gradient(135deg, #f59e0b20, #d9770620);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #f59e0b;
+      font-size: 1.5rem;
+    }
+
+    .affiliate-code {
+      background: #f1f5f9;
+      padding: 0.8rem;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 1rem 0;
+    }
+
+    .affiliate-code span {
+      font-family: monospace;
+      font-size: 1.2rem;
+      font-weight: 700;
+    }
+
+    .copy-btn {
+      background: none;
+      border: none;
+      color: #f59e0b;
+      cursor: pointer;
+      font-size: 1.2rem;
+    }
+
+    .affiliate-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.5rem;
+      margin: 1rem 0;
+      text-align: center;
+    }
+
+    .affiliate-stat {
+      background: #f8fafc;
+      padding: 0.8rem;
+      border-radius: 12px;
+    }
+
+    .affiliate-stat .value {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: #f59e0b;
+    }
+
+    .affiliate-stat .label {
+      font-size: 0.7rem;
+      color: #64748b;
+    }
+
+    /* ========== PRODUCT CARDS ========== */
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .product-card {
+      background: white;
+      border-radius: 20px;
+      padding: 1.2rem;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .product-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    }
+
+    .product-image {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      margin: 0 auto 1rem;
+      background-size: cover;
+      background-position: center;
+    }
+
+    .product-price {
+      color: #f59e0b;
+      font-weight: 700;
+      margin: 0.5rem 0;
+    }
+
+    .product-commission {
+      font-size: 0.7rem;
+      color: #64748b;
+    }
+
+    /* ========== POST DATE SECTION ========== */
+    .post-section {
+      background: white;
+      border-radius: 20px;
+      padding: 1.5rem;
+      margin-bottom: 2rem;
+    }
+
+    .post-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.5rem;
+    }
+
+    .post-header h3 {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .post-form {
+      display: grid;
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .post-form input,
+    .post-form textarea,
+    .post-form select {
+      width: 100%;
+      padding: 0.8rem;
+      border: 2px solid #e2e8f0;
+      border-radius: 12px;
+      font-size: 0.95rem;
+    }
+
+    .post-form input:focus,
+    .post-form textarea:focus,
+    .post-form select:focus {
+      border-color: #f59e0b;
+      outline: none;
+    }
+
+    .post-btn {
+      background: #f59e0b;
+      color: white;
+      border: none;
+      padding: 1rem;
+      border-radius: 30px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .post-btn:hover {
+      background: #d97706;
+    }
+
+    .posts-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+      max-height: 400px;
+      overflow-y: auto;
+    }
+
+    .post-item {
+      background: #f8fafc;
+      border-radius: 16px;
+      padding: 1rem;
+      border: 1px solid #e2e8f0;
+    }
+
+    .post-item-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.5rem;
+    }
+
+    .post-user {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .post-user img {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+    }
+
+    .post-time {
+      font-size: 0.7rem;
+      color: #64748b;
+    }
+
+    .post-content {
+      margin: 0.5rem 0;
+    }
+
+    .post-content p {
+      font-size: 0.9rem;
+      color: #1a1a2e;
+    }
+
+    .post-image {
+      width: 100%;
+      max-height: 200px;
+      border-radius: 12px;
+      object-fit: cover;
+      margin-top: 0.5rem;
+    }
+
+    .post-actions {
+      display: flex;
+      gap: 1rem;
+      margin-top: 0.5rem;
+    }
+
+    .post-action {
+      background: none;
+      border: none;
+      color: #64748b;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+      font-size: 0.8rem;
+    }
+
+    .post-action:hover {
+      color: #f59e0b;
+    }
+
+    /* ========== ACTIVITY FEED ========== */
+    .activity-feed {
+      background: white;
+      border-radius: 20px;
+      padding: 1.5rem;
+      margin-bottom: 2rem;
+    }
+
+    .activity-feed h3 {
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .activity-item {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 0.8rem 0;
+      border-bottom: 1px solid #f1f5f9;
+    }
+
+    .activity-item:last-child {
+      border-bottom: none;
+    }
+
+    .activity-icon {
+      width: 40px;
+      height: 40px;
+      background: #f1f5f9;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #f59e0b;
+    }
+
+    .activity-details {
+      flex: 1;
+    }
+
+    .activity-details p {
+      font-size: 0.9rem;
+      margin-bottom: 0.2rem;
+    }
+
+    .activity-time {
+      font-size: 0.7rem;
+      color: #64748b;
+    }
+
+    .activity-amount {
+      font-weight: 700;
+      color: #f59e0b;
+    }
+
+    /* ========== BOTTOM NAVIGATION ========== */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      padding: 0.7rem 1rem;
+      padding-bottom: calc(0.7rem + env(safe-area-inset-bottom));
+      border-top: 1px solid rgba(255, 255, 255, 0.2);
+      box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.1);
+      z-index: 1000;
+    }
+
+    .nav-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-decoration: none;
+      color: #4a4a4a;
+      font-size: 0.7rem;
+      gap: 0.2rem;
+      padding: 0.3rem 0.5rem;
+      border-radius: 12px;
+      transition: all 0.3s ease;
+      position: relative;
+    }
+    .nav-item i {
+      font-size: 1.3rem;
+      transition: all 0.3s ease;
+    }
+    .nav-item:hover {
+      color: #667eea;
+      transform: translateY(-3px);
+    }
+    .nav-item.active {
+      color: #f59e0b;
+    }
+    .nav-item.active i {
+      transform: scale(1.1);
+    }
+    .nav-item span {
+      font-size: 0.65rem;
+      font-weight: 500;
+    }
+
+    .notification-badge {
+      position: absolute;
+      top: -5px;
+      right: -5px;
+      background: #ff6b6b;
+      color: white;
+      font-size: 0.6rem;
+      font-weight: 600;
+      min-width: 18px;
+      height: 18px;
+      border-radius: 9px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 4px;
+      border: 2px solid white;
+    }
+
+    /* ========== TOAST ========== */
+    .toast {
+      position: fixed;
+      bottom: 100px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #1a1a2e;
+      color: white;
+      padding: 1rem 2rem;
+      border-radius: 50px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+      z-index: 1001;
+      animation: slideUp 0.3s ease;
+    }
+
+    @keyframes slideUp {
+      from { transform: translate(-50%, 100%); opacity: 0; }
+      to { transform: translate(-50%, 0); opacity: 1; }
+    }
+
+    /* ========== RESPONSIVE ========== */
+    @media (min-width: 768px) {
+      .bottom-nav {
+        max-width: 400px;
+        left: 50%;
+        transform: translateX(-50%);
+        border-radius: 40px 40px 0 0;
+      }
+      
+      .games-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+      
+      .products-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+      
+      .share-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+      
+      .category-grid {
+        grid-template-columns: repeat(6, 1fr);
+      }
+    }
+
+    @media (max-width: 480px) {
+      .balance-card .amount {
+        font-size: 2.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-wrapper">
+    <!-- Header -->
+    <header class="app-header">
+      <a href="index.html" class="logo">SEWA<span>Link</span></a>
+      <div class="header-actions">
+        <a href="services.html" class="icon-btn">
+          <i class="fas fa-cogs"></i>
+        </a>
+        <a href="settings.html" class="icon-btn">
+          <i class="fas fa-cog"></i>
+        </a>
+        <div id="authUI"></div>
+      </div>
+    </header>
+
+    <!-- Main Earn Container -->
+    <div class="earn-container">
+      <!-- Balance Card -->
+      <div class="balance-card">
+        <h2>Your Balance</h2>
+        <div class="amount" id="userBalance">0</div>
+        <div class="stats">
+          <div class="stat">
+            <div class="stat-value" id="todayEarnings">0</div>
+            <div class="stat-label">Today</div>
+          </div>
+          <div class="stat">
+            <div class="stat-value" id="weekEarnings">0</div>
+            <div class="stat-label">This Week</div>
+          </div>
+          <div class="stat">
+            <div class="stat-value" id="totalEarnings">0</div>
+            <div class="stat-label">Total</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Categories -->
+      <div class="category-grid">
+        <a href="play.html" class="category-card">
+          <div class="category-icon">
+            <i class="fas fa-gamepad"></i>
+          </div>
+          <h3>Play Games</h3>
+          <p id="gamesCount">0 Games</p>
+        </a>
+        <a href="tournament.html" class="category-card">
+          <div class="category-icon">
+            <i class="fas fa-trophy"></i>
+          </div>
+          <h3>Tournaments</h3>
+          <p id="tournamentsCount">0 Active</p>
+        </a>
+        <a href="affiliate.html" class="category-card">
+          <div class="category-icon">
+            <i class="fas fa-link"></i>
+          </div>
+          <h3>Affiliate</h3>
+          <p id="affiliateEarnings">0 coins</p>
+        </a>
+        <a href="video.html" class="category-card">
+          <div class="category-icon">
+            <i class="fas fa-video"></i>
+          </div>
+          <h3>Watch Videos</h3>
+          <p id="videosCount">0 Videos</p>
+        </a>
+        <a href="share.html" class="category-card">
+          <div class="category-icon">
+            <i class="fas fa-share-alt"></i>
+          </div>
+          <h3>Share</h3>
+          <p id="sharesCount">0 Shares</p>
+        </a>
+        <a href="online.html" class="category-card">
+          <div class="category-icon">
+            <i class="fas fa-store"></i>
+          </div>
+          <h3>Sell Online</h3>
+          <p id="productsCount">0 Products</p>
+        </a>
+      </div>
+
+      <!-- POST DATE SECTION - New Social Feed -->
+      <div class="post-section">
+        <div class="post-header">
+          <h3><i class="fas fa-calendar-alt" style="color: #f59e0b;"></i> Post Date - Share Your Moments</h3>
+          <button class="post-btn" onclick="togglePostForm()" style="width: auto; padding: 0.5rem 1rem;">
+            <i class="fas fa-plus"></i> New Post
+          </button>
+        </div>
+
+        <!-- Post Form (hidden by default) -->
+        <div id="postForm" class="post-form" style="display: none;">
+          <textarea id="postContent" rows="3" placeholder="What's on your mind? Share your achievements, ask questions, or just say hi..."></textarea>
+          <input type="url" id="postImage" placeholder="Image URL (optional)">
+          <select id="postType">
+            <option value="general">General Post</option>
+            <option value="achievement">🎮 Achievement</option>
+            <option value="question">❓ Question</option>
+            <option value="tip">💡 Tip & Trick</option>
+            <option value="win">🏆 Win Celebration</option>
+          </select>
+          <button class="post-btn" onclick="createPost()">Publish Post</button>
+        </div>
+
+        <!-- Posts Feed -->
+        <div id="postsContainer" class="posts-grid">
+          <div class="loading-spinner" style="text-align: center; padding: 2rem;">
+            <i class="fas fa-spinner fa-spin"></i> Loading posts...
+          </div>
+        </div>
+      </div>
+
+      <!-- GAMES SECTION -->
+      <div id="gamesSection">
+        <div class="section-header">
+          <h2><i class="fas fa-gamepad"></i> Popular Games</h2>
+          <a href="play.html">View All <i class="fas fa-arrow-right"></i></a>
+        </div>
+        <div id="gamesContainer" class="games-grid">
+          <!-- Games will be loaded from Firebase -->
+        </div>
+      </div>
+
+      <!-- VIDEOS SECTION -->
+      <div id="videosSection">
+        <div class="section-header">
+          <h2><i class="fas fa-video"></i> Watch & Earn</h2>
+          <a href="video.html">View All <i class="fas fa-arrow-right"></i></a>
+        </div>
+        <div id="videosContainer" class="videos-grid">
+          <!-- Videos will be loaded from Firebase -->
+        </div>
+      </div>
+
+      <!-- SHARE SECTION -->
+      <div id="shareSection">
+        <div class="section-header">
+          <h2><i class="fas fa-share-alt"></i> Share & Earn 1 Coin Each</h2>
+        </div>
+        <div id="shareContainer" class="share-grid">
+          <!-- Share platforms will be loaded -->
+        </div>
+      </div>
+
+      <!-- AFFILIATE SECTION -->
+      <div id="affiliateSection">
+        <div class="section-header">
+          <h2><i class="fas fa-link"></i> Affiliate Program</h2>
+          <a href="affiliate.html">View Details <i class="fas fa-arrow-right"></i></a>
+        </div>
+        <div id="affiliateContainer" class="affiliate-grid">
+          <!-- Affiliate data will be loaded -->
+        </div>
+      </div>
+
+      <!-- SELL ONLINE SECTION -->
+      <div id="sellSection">
+        <div class="section-header">
+          <h2><i class="fas fa-store"></i> Sell Online & Earn</h2>
+          <a href="online.html">View All <i class="fas fa-arrow-right"></i></a>
+        </div>
+        <div id="productsContainer" class="products-grid">
+          <!-- Products will be loaded from Firebase -->
+        </div>
+      </div>
+
+      <!-- ACTIVITY FEED -->
+      <div class="activity-feed">
+        <h3><i class="fas fa-history"></i> Recent Earnings</h3>
+        <div id="activityContainer">
+          <!-- Activities will be loaded from Firebase -->
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav">
+      <a href="index.html" class="nav-item">
+        <i class="fas fa-home"></i>
+        <span>Home</span>
+      </a>
+      <a href="jobs.html" class="nav-item">
+        <i class="fas fa-briefcase"></i>
+        <span>Jobs</span>
+      </a>
+      <a href="earn.html" class="nav-item active">
+        <i class="fas fa-coins"></i>
+        <span>Earn</span>
+      </a>
+      <a href="messages.html" class="nav-item">
+        <i class="fas fa-comment"></i>
+        <span>Chat</span>
+        <span id="messagesNavBadge" class="notification-badge" style="display: none;">0</span>
+      </a>
+      <a href="profile.html" class="nav-item">
+        <i class="fas fa-user"></i>
+        <span>Profile</span>
+      </a>
+    </nav>
+  </div>
+
+  <!-- Success Toast -->
+  <div id="toast" class="toast" style="display: none;"></div>
+
+  <script type="module">
+    // ========== FIREBASE IMPORTS ==========
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+    import { 
+      getAuth, 
+      onAuthStateChanged,
+      signOut
+    } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+    import {
+      getFirestore,
+      collection,
+      query,
+      where,
+      orderBy,
+      limit,
+      getDocs,
+      getDoc,
+      doc,
+      updateDoc,
+      addDoc,
+      serverTimestamp,
+      increment,
+      onSnapshot,
+      deleteDoc,
+      arrayUnion,
+      arrayRemove
+    } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyCVYHKeB4TXobILCAygM8JIVisKqUGiJ1s",
+      authDomain: "sewalink-ead02.firebaseapp.com",
+      projectId: "sewalink-ead02",
+      storageBucket: "sewalink-ead02.firebasestorage.app",
+      messagingSenderId: "682952754486",
+      appId: "1:682952754486:web:c0bba16496d78234aa1f97"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    let currentUser = null;
+    let games = [];
+    let videos = [];
+    let products = [];
+    let posts = [];
+    let shares = [];
+    let affiliateStats = { clicks: 0, signups: 0, earnings: 0 };
+    let sharedPlatforms = new Set();
+    let watchedVideos = new Set();
+
+    const authUI = document.getElementById('authUI');
+    const userBalance = document.getElementById('userBalance');
+    const todayEarnings = document.getElementById('todayEarnings');
+    const weekEarnings = document.getElementById('weekEarnings');
+    const totalEarnings = document.getElementById('totalEarnings');
+    const gamesContainer = document.getElementById('gamesContainer');
+    const videosContainer = document.getElementById('videosContainer');
+    const productsContainer = document.getElementById('productsContainer');
+    const shareContainer = document.getElementById('shareContainer');
+    const affiliateContainer = document.getElementById('affiliateContainer');
+    const activityContainer = document.getElementById('activityContainer');
+    const postsContainer = document.getElementById('postsContainer');
+    const toast = document.getElementById('toast');
+
+    function escapeHTML(str) {
+      if (!str) return '';
+      return String(str).replace(/[&<>"]/g, function(match) {
+        return {
+          '&': '&amp;',
+          '<': '&lt;',
+          '>': '&gt;',
+          '"': '&quot;'
+        }[match];
+      });
+    }
+
+    function formatNumber(num) {
+      return Number(num || 0).toLocaleString();
+    }
+
+    function formatTimeAgo(timestamp) {
+      if (!timestamp) return 'Just now';
+      const date = timestamp.toDate ? timestamp.toDate() : new Date(timestamp);
+      const seconds = Math.floor((new Date() - date) / 1000);
+      
+      if (seconds < 60) return 'Just now';
+      const minutes = Math.floor(seconds / 60);
+      if (minutes < 60) return `${minutes}m ago`;
+      const hours = Math.floor(minutes / 60);
+      if (hours < 24) return `${hours}h ago`;
+      const days = Math.floor(hours / 24);
+      if (days < 7) return `${days}d ago`;
+      return date.toLocaleDateString();
+    }
+
+    function showToast(message, type = 'success') {
+      toast.style.display = 'block';
+      toast.style.background = type === 'success' ? '#22c55e' : '#ef4444';
+      toast.textContent = message;
+      setTimeout(() => {
+        toast.style.display = 'none';
+      }, 3000);
+    }
+
+    async function renderAuthUI(user) {
+      if (user) {
+        currentUser = user;
+        
+        authUI.innerHTML = `
+          <div class="profile-container">
+            <img src="${user.photoURL || 'https://ui-avatars.com/api/?name=' + encodeURIComponent(user.displayName || 'User') + '&background=667eea&color=fff&size=45'}" class="profile-avatar" id="avatarTrigger">
+            <div class="dropdown-menu" id="dropdownMenu">
+              <div class="user-info">
+                <div class="user-name">${escapeHTML(user.displayName || 'User')}</div>
+                <div class="user-email">${escapeHTML(user.email || '')}</div>
+              </div>
+              <a href="profile.html" class="dropdown-item"><i class="fas fa-user"></i> Profile</a>
+              <a href="dashboard.html" class="dropdown-item"><i class="fas fa-chart-pie"></i> Dashboard</a>
+              <a href="earn.html" class="dropdown-item"><i class="fas fa-coins"></i> Earn Coins</a>
+              <a href="send-gift.html" class="dropdown-item"><i class="fas fa-gift"></i> Send Gift</a>
+              <a href="settings.html" class="dropdown-item"><i class="fas fa-cog"></i> Settings</a>
+              <button class="logout-btn" id="logoutBtn"><i class="fas fa-sign-out-alt"></i> Logout</button>
+            </div>
+          </div>
+        `;
+
+        const avatar = document.getElementById('avatarTrigger');
+        const dropdown = document.getElementById('dropdownMenu');
+        
+        avatar?.addEventListener('click', (e) => {
+          e.stopPropagation();
+          dropdown?.classList.toggle('show');
+        });
+
+        document.addEventListener('click', (e) => {
+          if (!avatar?.contains(e.target) && !dropdown?.contains(e.target)) {
+            dropdown?.classList.remove('show');
+          }
+        });
+
+        document.getElementById('logoutBtn')?.addEventListener('click', async () => {
+          await signOut(auth);
+          window.location.href = 'sign-in.html';
+        });
+
+        await loadUserData();
+        await loadAllContent();
+        setupRealtimeListeners();
+      } else {
+        window.location.href = 'sign-in.html?redirect=earn.html';
+      }
+    }
+
+    async function loadUserData() {
+      try {
+        const userRef = doc(db, 'users', currentUser.uid);
+        const userSnap = await getDoc(userRef);
+        
+        if (userSnap.exists()) {
+          const userData = userSnap.data();
+          userBalance.textContent = formatNumber(userData.coins || 0);
+          
+          const earningsQuery = query(
+            collection(db, 'earnings'),
+            where('userId', '==', currentUser.uid),
+            orderBy('timestamp', 'desc')
+          );
+          
+          const earningsSnap = await getDocs(earningsQuery);
+          let todayTotal = 0;
+          let weekTotal = 0;
+          let allTimeTotal = 0;
+          
+          const now = new Date();
+          const today = new Date(now.setHours(0,0,0,0));
+          const weekAgo = new Date(now.setDate(now.getDate() - 7));
+          
+          earningsSnap.forEach(doc => {
+            const earning = doc.data();
+            const date = earning.timestamp?.toDate();
+            allTimeTotal += earning.amount || 0;
+            
+            if (date >= today) {
+              todayTotal += earning.amount || 0;
+            }
+            if (date >= weekAgo) {
+              weekTotal += earning.amount || 0;
+            }
+          });
+          
+          todayEarnings.textContent = formatNumber(todayTotal);
+          weekEarnings.textContent = formatNumber(weekTotal);
+          totalEarnings.textContent = formatNumber(allTimeTotal);
+        }
+      } catch (error) {
+        console.error('Error loading user data:', error);
+      }
+    }
+
+    async function loadAllContent() {
+      await Promise.all([
+        loadGames(),
+        loadVideos(),
+        loadProducts(),
+        loadPosts(),
+        loadShareData(),
+        loadAffiliateData(),
+        loadActivity()
+      ]);
+    }
+
+    // ========== GAMES ==========
+    async function loadGames() {
+      try {
+        const gamesRef = collection(db, 'games');
+        const q = query(gamesRef, where('active', '==', true), orderBy('players', 'desc'), limit(8));
+        const snapshot = await getDocs(q);
+        games = [];
+        snapshot.forEach(doc => {
+          games.push({ id: doc.id, ...doc.data() });
+        });
+        
+        document.getElementById('gamesCount').textContent = games.length + ' Games';
+        renderGames();
+      } catch (error) {
+        console.error('Error loading games:', error);
+      }
+    }
+
+    function renderGames() {
+      if (games.length === 0) {
+        gamesContainer.innerHTML = '<div style="grid-column: 1/-1; text-align: center;">No games available</div>';
+        return;
+      }
+
+      gamesContainer.innerHTML = games.map(game => `
+        <div class="game-card" onclick="playGame('${game.id}')">
+          <div class="game-image" style="background-image: url('${game.image || 'https://images.unsplash.com/photo-1614294149010-950b698f72c0?w=400'}')">
+            <span class="game-badge">${game.reward} coins</span>
+          </div>
+          <div class="game-info">
+            <h3>${escapeHTML(game.title)}</h3>
+            <div class="game-meta">
+              <span class="game-players"><i class="fas fa-users"></i> ${formatNumber(game.players || 0)}</span>
+              <span class="game-reward"><i class="fas fa-coins"></i> ${game.reward}</span>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    window.playGame = function(gameId) {
+      window.location.href = `play.html?id=${gameId}`;
+    };
+
+    // ========== VIDEOS ==========
+    async function loadVideos() {
+      try {
+        const videosRef = collection(db, 'videos');
+        const q = query(videosRef, where('active', '==', true), orderBy('views', 'desc'), limit(4));
+        const snapshot = await getDocs(q);
+        videos = [];
+        snapshot.forEach(doc => {
+          videos.push({ id: doc.id, ...doc.data() });
+        });
+        
+        // Check which videos user has watched
+        if (currentUser) {
+          const watchesQuery = query(
+            collection(db, 'videoWatches'),
+            where('userId', '==', currentUser.uid)
+          );
+          const watchesSnap = await getDocs(watchesQuery);
+          watchesSnap.forEach(doc => {
+            watchedVideos.add(doc.data().videoId);
+          });
+        }
+
+        document.getElementById('videosCount').textContent = videos.length + ' Videos';
+        renderVideos();
+      } catch (error) {
+        console.error('Error loading videos:', error);
+      }
+    }
+
+    function renderVideos() {
+      if (videos.length === 0) {
+        videosContainer.innerHTML = '<div style="text-align: center;">No videos available</div>';
+        return;
+      }
+
+      videosContainer.innerHTML = videos.map(video => {
+        const isWatched = watchedVideos.has(video.id);
+        return `
+          <div class="video-card">
+            <div class="video-thumbnail" style="background-image: url('${video.thumbnail || 'https://images.unsplash.com/photo-1550745165-9bc0b252726f?w=400'}')">
+              <span class="video-duration">${video.duration}</span>
+            </div>
+            <div class="video-info">
+              <h3>${escapeHTML(video.title)}</h3>
+              <div class="video-meta">
+                <span>${escapeHTML(video.channel)}</span>
+                <span>${formatNumber(video.views)} views</span>
+              </div>
+              <div style="display: flex; justify-content: space-between; align-items: center;">
+                <span class="video-reward">+${video.reward} coin</span>
+                <button class="watch-btn ${isWatched ? 'watched' : ''}" 
+                        onclick="${isWatched ? '' : 'watchVideo(\'' + video.id + '\', \'' + video.youtubeId + '\', \'' + video.title + '\')'}"
+                        ${isWatched ? 'disabled' : ''}>
+                  ${isWatched ? '✓ Watched' : 'Watch Now'}
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    window.watchVideo = async function(videoId, youtubeId, title) {
+      if (watchedVideos.has(videoId)) {
+        showToast('You already watched this video');
+        return;
+      }
+
+      // Open video in modal or new window
+      window.open(`https://www.youtube.com/watch?v=${youtubeId}`, '_blank');
+
+      // Simulate video watch (in production, track actual watch time)
+      setTimeout(async () => {
+        if (!watchedVideos.has(videoId)) {
+          watchedVideos.add(videoId);
+          
+          // Record watch
+          await addDoc(collection(db, 'videoWatches'), {
+            userId: currentUser.uid,
+            videoId: videoId,
+            watchedAt: serverTimestamp()
+          });
+
+          // Update video views
+          const videoRef = doc(db, 'videos', videoId);
+          await updateDoc(videoRef, {
+            views: increment(1)
+          });
+
+          // Add coins to user
+          const video = videos.find(v => v.id === videoId);
+          if (video) {
+            const userRef = doc(db, 'users', currentUser.uid);
+            await updateDoc(userRef, {
+              coins: increment(video.reward)
+            });
+
+            // Record earning
+            await addDoc(collection(db, 'earnings'), {
+              userId: currentUser.uid,
+              amount: video.reward,
+              description: `Watched video: ${video.title}`,
+              icon: 'fa-video',
+              timestamp: serverTimestamp()
+            });
+
+            showToast(`+${video.reward} coins earned!`);
+            await loadUserData();
+            await loadActivity();
+          }
+
+          renderVideos();
+        }
+      }, 30000); // 30 seconds for demo
+    };
+
+    // ========== PRODUCTS ==========
+    async function loadProducts() {
+      try {
+        const productsRef = collection(db, 'products');
+        const q = query(productsRef, where('status', '==', 'available'), orderBy('sales', 'desc'), limit(4));
+        const snapshot = await getDocs(q);
+        products = [];
+        snapshot.forEach(doc => {
+          products.push({ id: doc.id, ...doc.data() });
+        });
+        
+        document.getElementById('productsCount').textContent = products.length + ' Products';
+        renderProducts();
+      } catch (error) {
+        console.error('Error loading products:', error);
+      }
+    }
+
+    function renderProducts() {
+      if (products.length === 0) {
+        productsContainer.innerHTML = '<div style="grid-column: 1/-1; text-align: center;">No products available</div>';
+        return;
+      }
+
+      productsContainer.innerHTML = products.map(product => `
+        <div class="product-card" onclick="viewProduct('${product.id}')">
+          <div class="product-image" style="background-image: url('${product.image || 'https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=400'}')"></div>
+          <h3>${escapeHTML(product.title)}</h3>
+          <div class="product-price">रु ${product.price}</div>
+          <div class="product-commission">Earn ${product.commission} coins</div>
+        </div>
+      `).join('');
+    }
+
+    window.viewProduct = function(productId) {
+      window.location.href = `online.html?id=${productId}`;
+    };
+
+    // ========== SHARE ==========
+    async function loadShareData() {
+      if (!currentUser) return;
+
+      // Check which platforms user has shared on
+      const sharesQuery = query(
+        collection(db, 'shares'),
+        where('userId', '==', currentUser.uid)
+      );
+      const sharesSnap = await getDocs(sharesQuery);
+      
+      sharesSnap.forEach(doc => {
+        sharedPlatforms.add(doc.data().platform);
+      });
+
+      const shareOptions = [
+        { platform: 'facebook', icon: 'fab fa-facebook-f', color: '#1877f2' },
+        { platform: 'whatsapp', icon: 'fab fa-whatsapp', color: '#25D366' },
+        { platform: 'twitter', icon: 'fab fa-twitter', color: '#1DA1F2' },
+        { platform: 'linkedin', icon: 'fab fa-linkedin-in', color: '#0A66C2' }
+      ];
+
+      shareContainer.innerHTML = shareOptions.map(option => {
+        const isShared = sharedPlatforms.has(option.platform);
+        return `
+          <div class="share-card ${option.platform}" onclick="${isShared ? '' : 'sharePlatform(\'' + option.platform + '\')'}">
+            <div class="share-icon" style="background: ${option.color}20; color: ${option.color};">
+              <i class="${option.icon}"></i>
+            </div>
+            <h3 style="text-transform: capitalize;">${option.platform}</h3>
+            <span class="share-reward" style="${isShared ? 'background: #22c55e;' : ''}">
+              ${isShared ? '✓ Shared' : '+1 Coin'}
+            </span>
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('sharesCount').textContent = sharedPlatforms.size + ' Shares';
+    }
+
+    window.sharePlatform = async function(platform) {
+      if (sharedPlatforms.has(platform)) {
+        showToast('You already shared on ' + platform);
+        return;
+      }
+
+      const shareUrl = encodeURIComponent(window.location.origin);
+      const shareText = encodeURIComponent('Join SewaLink and earn coins! 🎮💰 The best platform for freelancers!');
+      
+      let url = '';
+      switch(platform) {
+        case 'facebook':
+          url = `https://www.facebook.com/sharer/sharer.php?u=${shareUrl}`;
+          break;
+        case 'whatsapp':
+          url = `https://wa.me/?text=${shareText}%20${shareUrl}`;
+          break;
+        case 'twitter':
+          url = `https://twitter.com/intent/tweet?text=${shareText}&url=${shareUrl}`;
+          break;
+        case 'linkedin':
+          url = `https://www.linkedin.com/sharing/share-offsite/?url=${shareUrl}`;
+          break;
+      }
+
+      window.open(url, '_blank', 'width=600,height=400');
+
+      // Record share
+      await addDoc(collection(db, 'shares'), {
+        userId: currentUser.uid,
+        platform: platform,
+        sharedAt: serverTimestamp()
+      });
+
+      // Add coins
+      const userRef = doc(db, 'users', currentUser.uid);
+      await updateDoc(userRef, {
+        coins: increment(1)
+      });
+
+      // Record earning
+      await addDoc(collection(db, 'earnings'), {
+        userId: currentUser.uid,
+        amount: 1,
+        description: `Shared on ${platform}`,
+        icon: 'fa-share-alt',
+        timestamp: serverTimestamp()
+      });
+
+      sharedPlatforms.add(platform);
+      showToast('+1 coin earned!');
+      await loadUserData();
+      await loadActivity();
+      await loadShareData();
+    };
+
+    // ========== AFFILIATE ==========
+    async function loadAffiliateData() {
+      if (!currentUser) return;
+
+      try {
+        // Get user's affiliate code
+        const userRef = doc(db, 'users', currentUser.uid);
+        const userSnap = await getDoc(userRef);
+        const affiliateCode = userSnap.data()?.affiliateCode || generateAffiliateCode();
+
+        if (!userSnap.data()?.affiliateCode) {
+          await updateDoc(userRef, { affiliateCode });
+        }
+
+        // Get affiliate stats
+        const referralsQuery = query(
+          collection(db, 'referrals'),
+          where('referrerId', '==', currentUser.uid)
+        );
+        const referralsSnap = await getDocs(referralsQuery);
+        
+        let clicks = 0;
+        let signups = 0;
+        let earnings = 0;
+        
+        referralsSnap.forEach(doc => {
+          const referral = doc.data();
+          clicks += referral.clicks || 0;
+          if (referral.converted) {
+            signups++;
+            earnings += referral.earnings || 0;
+          }
+        });
+
+        affiliateStats = { clicks, signups, earnings };
+
+        affiliateContainer.innerHTML = `
+          <div class="affiliate-card">
+            <div class="affiliate-header">
+              <div class="affiliate-icon">
+                <i class="fas fa-link"></i>
+              </div>
+              <div>
+                <h3>Your Affiliate Link</h3>
+                <p style="color: #64748b;">Share and earn 20% commission</p>
+              </div>
+            </div>
+            
+            <div class="affiliate-code">
+              <span>${affiliateCode}</span>
+              <button class="copy-btn" onclick="copyAffiliateCode('${affiliateCode}')">
+                <i class="fas fa-copy"></i>
+              </button>
+            </div>
+            
+            <div class="affiliate-stats">
+              <div class="affiliate-stat">
+                <div class="value">${clicks}</div>
+                <div class="label">Clicks</div>
+              </div>
+              <div class="affiliate-stat">
+                <div class="value">${signups}</div>
+                <div class="label">Signups</div>
+              </div>
+              <div class="affiliate-stat">
+                <div class="value">${earnings}</div>
+                <div class="label">Earned</div>
+              </div>
+            </div>
+          </div>
+        `;
+
+        document.getElementById('affiliateEarnings').textContent = earnings + ' coins';
+
+      } catch (error) {
+        console.error('Error loading affiliate data:', error);
+      }
+    }
+
+    function generateAffiliateCode() {
+      const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+      let code = 'SEWA';
+      for (let i = 0; i < 6; i++) {
+        code += chars[Math.floor(Math.random() * chars.length)];
+      }
+      return code;
+    }
+
+    window.copyAffiliateCode = function(code) {
+      navigator.clipboard.writeText(`https://sewalink.com/signup?ref=${code}`);
+      showToast('Affiliate link copied!');
+    };
+
+    // ========== POSTS (Post Date) ==========
+    window.togglePostForm = function() {
+      const form = document.getElementById('postForm');
+      form.style.display = form.style.display === 'none' ? 'grid' : 'none';
+    };
+
+    async function loadPosts() {
+      try {
+        const postsRef = collection(db, 'posts');
+        const q = query(postsRef, orderBy('timestamp', 'desc'), limit(20));
+        const snapshot = await getDocs(q);
+        posts = [];
+        snapshot.forEach(doc => {
+          posts.push({ id: doc.id, ...doc.data() });
+        });
+        renderPosts();
+      } catch (error) {
+        console.error('Error loading posts:', error);
+      }
+    }
+
+    function renderPosts() {
+      if (posts.length === 0) {
+        postsContainer.innerHTML = `
+          <div class="empty-state" style="text-align: center; padding: 2rem;">
+            <i class="fas fa-calendar-alt" style="font-size: 2rem; color: #cbd5e1;"></i>
+            <p>No posts yet. Be the first to post!</p>
+          </div>
+        `;
+        return;
+      }
+
+      postsContainer.innerHTML = posts.map(post => {
+        const time = formatTimeAgo(post.timestamp);
+        const user = post.userName || 'Anonymous';
+        const userPhoto = post.userPhoto || 'https://ui-avatars.com/api/?name=' + encodeURIComponent(user);
+        
+        return `
+          <div class="post-item">
+            <div class="post-item-header">
+              <div class="post-user">
+                <img src="${userPhoto}" onerror="this.src='https://ui-avatars.com/api/?name=${encodeURIComponent(user)}'">
+                <div>
+                  <strong>${escapeHTML(user)}</strong>
+                  <span class="post-type">${post.type ? ' • ' + post.type : ''}</span>
+                </div>
+              </div>
+              <span class="post-time">${time}</span>
+            </div>
+            <div class="post-content">
+              <p>${escapeHTML(post.content)}</p>
+              ${post.image ? `<img src="${post.image}" class="post-image" onerror="this.style.display='none'">` : ''}
+            </div>
+            <div class="post-actions">
+              <button class="post-action" onclick="likePost('${post.id}')">
+                <i class="fas fa-heart"></i> <span>${post.likes || 0}</span>
+              </button>
+              <button class="post-action" onclick="commentOnPost('${post.id}')">
+                <i class="fas fa-comment"></i> <span>${post.comments || 0}</span>
+              </button>
+              ${post.userId === currentUser?.uid ? `
+                <button class="post-action" onclick="deletePost('${post.id}')">
+                  <i class="fas fa-trash"></i> Delete
+                </button>
+              ` : ''}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    window.createPost = async function() {
+      const content = document.getElementById('postContent').value;
+      const image = document.getElementById('postImage').value;
+      const type = document.getElementById('postType').value;
+
+      if (!content) {
+        showToast('Please write something', 'error');
+        return;
+      }
+
+      try {
+        const userRef = doc(db, 'users', currentUser.uid);
+        const userSnap = await getDoc(userRef);
+        const userData = userSnap.data();
+
+        const postData = {
+          userId: currentUser.uid,
+          userName: userData.displayName || currentUser.displayName || 'User',
+          userPhoto: userData.photoURL || currentUser.photoURL || '',
+          content: content,
+          image: image || null,
+          type: type,
+          likes: 0,
+          comments: 0,
+          timestamp: serverTimestamp()
+        };
+
+        await addDoc(collection(db, 'posts'), postData);
+
+        // Clear form
+        document.getElementById('postContent').value = '';
+        document.getElementById('postImage').value = '';
+        document.getElementById('postType').value = 'general';
+        document.getElementById('postForm').style.display = 'none';
+
+        showToast('Post created successfully!');
+        await loadPosts();
+      } catch (error) {
+        console.error('Error creating post:', error);
+        showToast('Error creating post', 'error');
+      }
+    };
+
+    window.likePost = async function(postId) {
+      if (!currentUser) {
+        showToast('Please sign in to like posts', 'error');
+        return;
+      }
+
+      try {
+        const postRef = doc(db, 'posts', postId);
+        const post = posts.find(p => p.id === postId);
+        
+        if (post.likedBy?.includes(currentUser.uid)) {
+          // Unlike
+          await updateDoc(postRef, {
+            likes: increment(-1),
+            likedBy: arrayRemove(currentUser.uid)
+          });
+        } else {
+          // Like
+          await updateDoc(postRef, {
+            likes: increment(1),
+            likedBy: arrayUnion(currentUser.uid)
+          });
+        }
+        await loadPosts();
+      } catch (error) {
+        console.error('Error liking post:', error);
+      }
+    };
+
+    window.deletePost = async function(postId) {
+      if (!confirm('Are you sure you want to delete this post?')) return;
+
+      try {
+        await deleteDoc(doc(db, 'posts', postId));
+        showToast('Post deleted');
+        await loadPosts();
+      } catch (error) {
+        console.error('Error deleting post:', error);
+        showToast('Error deleting post', 'error');
+      }
+    };
+
+    window.commentOnPost = function(postId) {
+      window.location.href = `post.html?id=${postId}`;
+    };
+
+    // ========== ACTIVITY ==========
+    async function loadActivity() {
+      if (!currentUser) return;
+
+      try {
+        const earningsQuery = query(
+          collection(db, 'earnings'),
+          where('userId', '==', currentUser.uid),
+          orderBy('timestamp', 'desc'),
+          limit(10)
+        );
+        
+        const earningsSnap = await getDocs(earningsQuery);
+        
+        if (earningsSnap.empty) {
+          activityContainer.innerHTML = `
+            <div class="activity-item">
+              <div class="activity-icon">
+                <i class="fas fa-coins"></i>
+              </div>
+              <div class="activity-details">
+                <p>No earnings yet. Start earning now!</p>
+              </div>
+            </div>
+          `;
+          return;
+        }
+
+        activityContainer.innerHTML = earningsSnap.docs.map(doc => {
+          const earning = doc.data();
+          const time = formatTimeAgo(earning.timestamp);
+          
+          return `
+            <div class="activity-item">
+              <div class="activity-icon">
+                <i class="fas ${earning.icon || 'fa-coins'}"></i>
+              </div>
+              <div class="activity-details">
+                <p>${earning.description}</p>
+                <span class="activity-time">${time}</span>
+              </div>
+              <div class="activity-amount">+${earning.amount}</div>
+            </div>
+          `;
+        }).join('');
+      } catch (error) {
+        console.error('Error loading activity:', error);
+      }
+    }
+
+    function setupRealtimeListeners() {
+      // Listen for new earnings
+      if (currentUser) {
+        const earningsQuery = query(
+          collection(db, 'earnings'),
+          where('userId', '==', currentUser.uid),
+          orderBy('timestamp', 'desc'),
+          limit(1)
+        );
+        
+        onSnapshot(earningsQuery, () => {
+          loadUserData();
+          loadActivity();
+        });
+      }
+
+      // Listen for new posts
+      const postsQuery = query(collection(db, 'posts'), orderBy('timestamp', 'desc'), limit(1));
+      onSnapshot(postsQuery, () => {
+        loadPosts();
+      });
+    }
+
+    onAuthStateChanged(auth, renderAuthUI);
+  </script>
+</body>
+</html>
